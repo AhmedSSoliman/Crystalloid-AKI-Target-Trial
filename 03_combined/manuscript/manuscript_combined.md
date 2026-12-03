@@ -266,40 +266,40 @@ None declared.
 
 **Figure 1A.** MIMIC-IV cohort flow diagram.
 
-![Figure 1A — MIMIC cohort flow](../../causal_ai/analysis/figures/fig_cohort_flow.png){ width=85% }
+![Figure 1A](../../01_mimic/analysis/figures/fig_cohort_flow.png){ width=85% }
 
 **Figure 1B.** IDEALIST cohort flow diagram.
 
-![Figure 1B — IDEALIST cohort flow](../../idealist_causal/analysis/figures/fig_cohort_flow_idealist.png){ width=85% }
+![Figure 1B](../../02_idealist/analysis/figures/fig_cohort_flow_idealist.png){ width=85% }
 
-**Figure 2.** Covariate balance love plots before and after IPTW. Left: MIMIC-IV. Right: IDEALIST. All |SMD| <0.1 after weighting in both cohorts.
+**Figure 2.** Covariate balance love plots before and after IPTW. (A) MIMIC-IV. (B) IDEALIST. All |SMD| <0.1 after weighting in both cohorts.
 
-![Figure 2A — MIMIC love plot](../../causal_ai/analysis/figures/fig_love_plot.png){ width=48% }
-![Figure 2B — IDEALIST love plot](../../idealist_causal/analysis/figures/fig_love_plot_idealist.png){ width=48% }
+![Figure 2A — MIMIC-IV (critical care)](../../01_mimic/analysis/figures/fig_love_plot.png){ width=48% }
+![Figure 2B — IDEALIST (perioperative)](../../02_idealist/analysis/figures/fig_love_plot_idealist.png){ width=48% }
 
-**Figure 3.** Propensity score overlap. Left: MIMIC-IV. Right: IDEALIST.
+**Figure 3.** Propensity score overlap. (A) MIMIC-IV. (B) IDEALIST. Dashed lines mark the trimming bounds (0.05, 0.95).
 
-![Figure 3A — MIMIC PS overlap](../../causal_ai/analysis/figures/fig_ps_overlap.png){ width=48% }
-![Figure 3B — IDEALIST PS overlap](../../idealist_causal/analysis/figures/fig_ps_overlap_idealist.png){ width=48% }
+![Figure 3A — MIMIC-IV (critical care)](../../01_mimic/analysis/figures/fig_ps_overlap.png){ width=48% }
+![Figure 3B — IDEALIST (perioperative)](../../02_idealist/analysis/figures/fig_ps_overlap_idealist.png){ width=48% }
 
 **Figure 4.** Primary AIPW estimates: head-to-head comparison of MIMIC-IV (critical care) vs IDEALIST (perioperative surgery). Points = adjusted risk differences; bars = 95% bootstrap CIs.
 
 ![Figure 4 — Primary comparison](../analysis/figures/fig_primary_comparison.png){ width=90% }
 
-**Figure 5.** Cross-cohort forest plot: LR vs NS adjusted risk differences across shared sensitivity analyses. Left panel: MIMIC-IV. Right panel: IDEALIST. Red = statistically significant.
+**Figure 5.** Cross-cohort forest plot: LR vs NS adjusted risk differences across shared sensitivity analyses. Rows alternate MIMIC-IV (blue) and IDEALIST (green); red = statistically significant. ¹SA5 uses a 48-hour window in MIMIC-IV and a 3-day window in IDEALIST.
 
 ![Figure 5 — Cross-cohort forest](../analysis/figures/fig_cross_cohort_forest.png){ width=100% }
 
-**Figure 6.** Subgroup forest plots. Left: MIMIC-IV by ICU type. Right: IDEALIST by surgery type.
+**Figure 6.** Subgroup forest plots. (A) MIMIC-IV by ICU type and sex. (B) IDEALIST by surgical service and sex.
 
-![Figure 6A — MIMIC subgroups](../../causal_ai/analysis/figures/fig_subgroup_forest.png){ width=48% }
-![Figure 6B — IDEALIST subgroups](../../idealist_causal/analysis/figures/fig_subgroup_forest_idealist.png){ width=48% }
+![Figure 6A — MIMIC-IV (critical care)](../../01_mimic/analysis/figures/fig_subgroup_forest.png){ width=48% }
+![Figure 6B — IDEALIST (perioperative)](../../02_idealist/analysis/figures/fig_subgroup_forest_idealist.png){ width=48% }
 
-**Figure 7.** Competing-risks cumulative incidence functions. Left: MIMIC-IV. Right: IDEALIST.
+**Figure 7.** Competing-risks cumulative incidence functions. (A) MIMIC-IV. (B) IDEALIST.
 
-![Figure 7A — MIMIC CIF](../../causal_ai/analysis/figures/fig_cif_competing.png){ width=48% }
-![Figure 7B — IDEALIST CIF](../../idealist_causal/analysis/figures/fig_cif_idealist.png){ width=48% }
+![Figure 7A — MIMIC-IV (critical care)](../../01_mimic/analysis/figures/fig_cif_competing.png){ width=48% }
+![Figure 7B — IDEALIST (perioperative)](../../02_idealist/analysis/figures/fig_cif_idealist.png){ width=48% }
 
 **Table 1.** Unified cross-cohort comparison of key characteristics and primary results.
 
-![Table 1 — Unified comparison](../analysis/figures/fig_unified_table1.png){ width=95% }
+![Table 1](../analysis/figures/fig_unified_table1.png){ width=95% }

@@ -27,7 +27,8 @@ This repository contains the full analysis pipeline, results, figures, and manus
 Crystalloid-AKI-Target-Trial/
 │
 ├── 01_mimic/                         # MIMIC-IV critical care analysis
-│   ├── 00_exploratory/               # Initial EDA notebooks and figures
+│   ├── 00_exploratory/               # Feasibility notebook and EDA figures
+│   │   └── archive/                  # Earlier notebook version (2026-10-04)
 │   ├── analysis/
 │   │   ├── full_analysis.py          # AIPW primary + SA1–6a + bootstrap
 │   │   ├── sensitivity_analyses.py   # SA5–SA10, PS matching, Fine-Gray, E-value
@@ -36,9 +37,10 @@ Crystalloid-AKI-Target-Trial/
 │   │   ├── results_summary.csv       # 14 analysis results
 │   │   ├── evalue_summary.csv        # E-value
 │   │   └── figures/                  # All figures (panels/ + standalone/)
-│   ├── docs/                         # Proposal and supplementary docs
-│   └── manuscript/
-│       ├── manuscript.docx           # Full MIMIC paper
+│   ├── proposal/                     # Initial and formal proposals, requirements, slides
+│   ├── manuscript/
+│   │   └── manuscript.docx           # Full MIMIC paper
+│   └── reports/
 │       ├── final_report.docx         # GMS 7858 final report
 │       └── progress_report.docx      # Project progress report
 │
@@ -56,18 +58,20 @@ Crystalloid-AKI-Target-Trial/
 │   │   └── manuscript_idealist.docx  # Full IDEALIST paper
 │   └── run_idealist.sh               # HiPerGator sbatch master script
 │
-└── 03_combined/                      # Combined multi-cohort paper
-    ├── analysis/
-    │   ├── make_combined_figures.py  # Cross-cohort figures
-    │   └── figures/
-    │       ├── fig_primary_comparison.png   # Head-to-head primary estimates
-    │       ├── fig_cross_cohort_forest.png  # Shared SAs both cohorts
-    │       └── fig_unified_table1.png       # Unified Table 1
-    └── manuscript/
-        ├── outline.docx                     # Manuscript outline
-        ├── manuscript_combined.docx         # Full combined paper
-        ├── final_report_combined.docx       # Combined final report
-        └── progress_report_combined.docx    # Combined progress report
+├── 03_combined/                      # Combined multi-cohort paper
+│   ├── analysis/
+│   │   ├── make_combined_figures.py  # Cross-cohort figures
+│   │   └── figures/                  # Primary comparison, cross-cohort forest, unified Table 1
+│   ├── manuscript/
+│   │   ├── manuscript_combined.docx         # Full combined paper
+│   │   ├── Manuscript_Outline_CausalAI.docx # Editorial outline form (filled)
+│   │   └── outline.md / outline.docx        # Working outline notes
+│   └── reports/
+│       ├── final_report_combined.docx       # Combined final report
+│       └── progress_report_combined.docx    # Combined progress report
+│
+├── tools/word_figures/               # Builds native, editable Word figures for all .docx files
+└── parquet/                          # Local MIMIC cohort files (gitignored, not distributed)
 ```
 
 ---
@@ -290,6 +294,16 @@ sbatch run_idealist.sh
 cd 03_combined/analysis
 python3 make_combined_figures.py
 ```
+
+### Word manuscripts (native, editable figures)
+Every figure in the `.docx` files (manuscripts, final report and the updated proposal in `01_mimic/proposal/`) is a native Word object, not an image. Distributions, bar charts and curves are Word charts with embedded data (right-click → *Edit Data*). Diagrams, forest plots, love plots and SMD plots are grouped shapes. Table 1 is a Word table.
+```bash
+python3 tools/word_figures/compute_figure_data.py   # aggregated figure data → figure_data.json
+                                                    # (or name sections: mimic idealist explore)
+python3 tools/word_figures/build_docx.py            # Markdown/template → .docx with native figures
+python3 tools/word_figures/build_outline.py         # figures/tables appendix of the outline form
+```
+`formal_proposal_updated.docx` has no Markdown source; `build_docx.py` rebuilds it from the placeholder template in `tools/word_figures/reference/`, which overwrites text edits made directly in the .docx. Make text edits in that template, or edit the .docx in Word and skip rebuilding it.
 
 ---
 
