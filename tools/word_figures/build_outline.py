@@ -39,6 +39,8 @@ FIGURES = [
      [("A", "MIMIC-IV by ICU type and sex", "mimic_sub"), ("B", "IDEALIST by surgical service and sex", "idl_sub")]),
     ("Figure 7. Competing-risks cumulative incidence of AKI and death by fluid group.",
      [("A", "MIMIC-IV (critical care)", "mimic_cif"), ("B", "IDEALIST (perioperative surgery)", "idl_cif")]),
+    ("Figure 8. eICU multicenter replication (90 hospitals): AIPW risk differences with 95% hospital-cluster "
+     "bootstrap CIs.", [(None, "", "eicu_forest")]),
 ]
 SUPPLEMENT = [
     ("Figure S1. Prespecified causal DAG.", [(None, "", "mimic_dag")]),
