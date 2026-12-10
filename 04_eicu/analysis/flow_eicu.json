@@ -1,0 +1,25 @@
+{
+ "all_stays": 200859,
+ "adult": 200234,
+ "first_icu_stay": 132994,
+ "first_fluid_lr_or_ns_24h": 29189,
+ "ambiguous_first_record_excluded": 447,
+ "with_exposure": 28742,
+ "has_baseline_cr": 24998,
+ "has_followup_cr": 22726,
+ "eligible_both_cr": 22726,
+ "baseline_cr_le_4": 21594,
+ "analytic_by_arm": {
+  "NS": 19688,
+  "LR": 1906
+ },
+ "aki_rate_by_arm": {
+  "LR": 0.1401,
+  "NS": 0.1515
+ },
+ "exposure_source": {
+  "intakeOutput": 20426,
+  "infusionDrug": 1168
+ },
+ "hospitals": 90
+}

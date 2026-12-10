@@ -16,6 +16,7 @@ This repository contains the full analysis pipeline, results, figures, and manus
 |---|---|---|---|---|
 | **MIMIC-IV** | Critical care ICU | 38,266 | −0.13 pp | No (null) |
 | **IDEALIST** | Perioperative surgery | 232,539 | −0.93 pp | **Yes** |
+| **eICU-CRD** (replication) | Critical care, 90 US hospitals | 9,660 | +2.11 pp (−1.66, +5.80) | No (null) |
 
 **Central finding:** Setting-specific heterogeneity — a precise null in critical care (E-value 1.08, crosses null) and a consistent LR-protective signal in perioperative surgery (E-value 1.32, does not cross null).
 
@@ -70,6 +71,9 @@ Crystalloid-AKI-Target-Trial/
 │       ├── final_report_combined.docx       # Combined final report
 │       └── progress_report_combined.docx    # Combined progress report
 │
+├── 04_eicu/                         # Multicenter ICU replication (eICU-CRD 2.0); see 04_eicu/README.md
+│   └── analysis/                     # extract_cohort.py, full_analysis.py, results_summary_eicu.csv
+│
 ├── tools/word_figures/               # Builds native, editable Word figures for all .docx files
 └── parquet/                          # Local MIMIC cohort files (gitignored, not distributed)
 ```
@@ -120,6 +124,17 @@ SA1: No PS trimming · SA2: Stricter Cr ≤ 2.0 · SA3: Composite death-or-AKI �
 | Burn Surgery | 16,645 | −2.10 | (−3.09, −0.42) | Yes |
 | Fine-Gray sHR | 232,539 | 0.956 | (0.931, 0.982) | Yes |
 | E-value | — | 1.32 | does not cross null | — |
+
+### eICU-CRD (Critical Care, Multicenter Replication)
+
+| Analysis | n | RD (pp) | 95% CI (hospital-cluster bootstrap) | Sig? |
+|---|---|---|---|---|
+| Primary AIPW | 9,660 | +2.11 | (−1.66, +5.80) | No |
+| SA1: No PS trimming | 21,594 | −1.83 | (−4.44, +2.60) | No |
+| SA3: Death-or-AKI | 9,660 | +1.03 | (−3.28, +5.28) | No |
+| PS matching (1:1) | 1,185 pairs | 0.00 | (−2.43, +2.83) | No |
+| Fine-Gray sHR | 21,594 | 0.942 | (0.799, 1.112) | No |
+| E-value | — | 1.56 | crosses null | — |
 
 ---
 

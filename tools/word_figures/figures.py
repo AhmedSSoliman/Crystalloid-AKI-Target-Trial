@@ -17,6 +17,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 D = json.load(open(os.path.join(HERE, "figure_data.json")))
 MRES = pd.read_csv(os.path.join(ROOT, "01_mimic", "analysis", "results_summary.csv"))
 IRES = pd.read_csv(os.path.join(ROOT, "02_idealist", "analysis", "results_summary_idealist.csv"))
+ERES = pd.read_csv(os.path.join(ROOT, "04_eicu", "analysis", "results_summary_eicu.csv"))
 
 LR, NS, RED, GRY, GRN, DARK, AMBER = "1565C0", "E65100", "B71C1C", "546E7A", "2E7D32", "37474F", "F9A825"
 MIM, IDL = "1565C0", "2E7D32"
@@ -227,6 +228,18 @@ def comb_forest(pt):
         return forest(pkg, rows, cols, pt, "Cross-cohort forest plot", label_w=1.55, sub_w=0.75,
                       sub_head="Cohort")
     return build
+
+
+EICU_SPEC = [("Analyses", [("SA1: No PS trimming", "SA1: No PS trimming"),
+                          ("SA2: Baseline Cr <= 2.0", "SA2: Baseline Cr ≤ 2.0"),
+                          ("SA3: Composite death-or-AKI", "SA3: Death or AKI"),
+                          ("SA4: IPTW only", "SA4: IPTW only"),
+                          ("SA5: 48-hour AKI window", "SA5: 48-hour AKI window"),
+                          ("SA6a: Baseline Cr <= 3.0", "SA6a: Baseline Cr ≤ 3.0"),
+                          ("SA9: No hospital indicators", "SA9: No hospital indicators"),
+                          ("PS matching (1:1 NN)", "PS matching (1:1)")]),
+             ("Subgroups", [("SA7: Female", "Female"), ("SA7: Male", "Male"),
+                            ("SA8: Med-Surg ICU", "Med-Surg ICU")])]
 
 
 # ── Love plot (shape group) ────────────────────────────────────────────────
@@ -721,6 +734,7 @@ def builders(pt):
         "comb_primary": comb_primary(pt),
         "comb_forest": comb_forest(pt),
         "comb_table1": comb_table1(pt),
+        "eicu_forest": subgroup_forest(ERES, EICU_SPEC, pt, "eICU replication forest plot"),
     }
     b["mimic_fig1"] = compose(panel_label("A", "Prespecified causal DAG", pt), b["mimic_dag"],
                               panel_label("B", "Cohort flow", pt), b["mimic_flow"])
@@ -749,7 +763,7 @@ IMAGE_KEYS = {
     "fig_love_plot_idealist.png": "idl_love", "fig_aipw_results_idealist.png": "idl_aipw",
     "fig_subgroup_forest_idealist.png": "idl_sub", "fig_cif_idealist.png": "idl_cif",
     "fig_evalue_idealist.png": "idl_evalue", "fig_primary_comparison.png": "comb_primary",
-    "fig_cross_cohort_forest.png": "comb_forest", "fig_unified_table1.png": "comb_table1",
+    "fig_cross_cohort_forest.png": "comb_forest", "fig_eicu_forest.png": "eicu_forest", "fig_unified_table1.png": "comb_table1",
     "fig_03_exposure.png": "explore_fig1", "fig_11_comorbidities.png": "explore_fig2",
     "fig_08_outcome_availability.png": "explore_fig3",
 }

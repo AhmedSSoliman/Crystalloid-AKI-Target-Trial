@@ -30,3 +30,8 @@ __pycache__/
 # Env
 .env
 *.env
+
+# eICU intermediate and patient-level files
+04_eicu/analysis/_cache/
+04_eicu/analysis/cohort_eicu.parquet
+04_eicu/analysis/__pycache__/
