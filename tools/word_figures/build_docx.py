@@ -28,6 +28,7 @@ DOCS = [
     ("02_idealist/manuscript/manuscript_idealist.md", 9),
     ("03_combined/manuscript/manuscript_combined.md", 9),
     ("03_combined/reports/final_report_combined.md", 10),
+    ("03_combined/reports/progress_report_combined.md", 10),
 ]
 
 # Word files with no Markdown source: (docx, figure font size in pt). On the first
