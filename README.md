@@ -281,6 +281,36 @@ SA1: No PS trimming · SA2: Stricter Cr ≤ 2.0 · SA3: Composite death-or-AKI �
 
 ---
 
+### eICU Multicenter Replication (04_eicu)
+
+**AIPW Forest Plot**  
+*Primary analysis, sensitivity analyses, PS matching and subgroups; 95% CIs from a 200-replicate hospital-cluster bootstrap (90 hospitals)*
+
+![eICU Forest](04_eicu/analysis/figures/fig_eicu_forest.png)
+
+---
+
+**Propensity-Score Overlap**  
+*Full cohort and PS-trimmed cohort; dashed lines mark the trimming bounds (0.05, 0.95)*
+
+![PS Overlap eICU](04_eicu/analysis/figures/fig_ps_overlap_eicu.png)
+
+---
+
+**Covariate Balance (Love Plot)**  
+*All covariates |SMD| < 0.1 after IPTW*
+
+![Love Plot eICU](04_eicu/analysis/figures/fig_love_plot_eicu.png)
+
+---
+
+**Competing-Risks Cumulative Incidence**  
+*AKI and death before AKI by fluid group, with the Fine-Gray subdistribution hazard ratio*
+
+![CIF eICU](04_eicu/analysis/figures/fig_cif_eicu.png)
+
+---
+
 ## Reproducing the Analysis
 
 ### Dependencies
@@ -302,6 +332,14 @@ python3 make_paper_figures.py
 ```bash
 cd 02_idealist
 sbatch run_idealist.sh
+```
+
+### eICU replication
+```bash
+cd 04_eicu/analysis
+python3 extract_cohort.py    # eICU-CRD 2.0 tables -> cohort_eicu.parquet (not tracked)
+python3 full_analysis.py     # AIPW, sensitivity analyses, Fine-Gray, E-value -> aggregate CSV/JSON
+python3 make_figures.py      # README gallery PNGs from the aggregate outputs
 ```
 
 ### Combined figures
