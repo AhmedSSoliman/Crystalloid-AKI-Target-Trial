@@ -19,6 +19,10 @@
 #SBATCH --output=/blue/prismap-ai-core/Ahmed/DigitalTwins/MDT/CausalAI/idealist_causal/logs/idealist_%j.out
 #SBATCH --mail-type=END,FAIL
 
+# Package and model caches on /blue, set here so the job does not rely on ~/.bashrc
+export PIP_CACHE_DIR="/blue/prismap-ai-core/Ahmed/.cache/pip"
+export HF_HUB_CACHE="/blue/prismap-ai-core/Ahmed/.cache/huggingface"
+
 set -euo pipefail
 
 # ── Paths ──────────────────────────────────────────────────────────────────────
