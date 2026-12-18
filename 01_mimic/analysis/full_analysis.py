@@ -34,7 +34,11 @@ np.random.seed(SEED)
 
 # ── paths ────────────────────────────────────────────────────────────────────
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-FIG_DIR = os.path.join(SCRIPT_DIR, "figures")
+# Outputs go to $MIMIC_OUT (default: this folder). los_hours (total ICU LOS) is
+# post-treatment and is no longer adjusted for.
+OUT_DIR = os.environ.get("MIMIC_OUT", SCRIPT_DIR)
+os.makedirs(OUT_DIR, exist_ok=True)
+FIG_DIR = os.path.join(OUT_DIR, "figures")
 os.makedirs(FIG_DIR, exist_ok=True)
 
 
@@ -206,7 +210,7 @@ def main(parquet_path, n_boot=200):
         print(f"  Using {len(extra_cov)} enriched covariates: {extra_cov}")
     cov_cols = (
         ["female", "anchor_age", "race_white", "race_black",
-         "log_baseline_cr", "ckd_proxy", "hours_from_icu_admit", "los_hours"]
+         "log_baseline_cr", "ckd_proxy", "hours_from_icu_admit"]
         + list(cu_dummies.columns)
         + extra_cov
     )
@@ -342,7 +346,7 @@ def main(parquet_path, n_boot=200):
     cu2 = pd.get_dummies(df_sa2["first_careunit"], prefix="cu", drop_first=True).astype(int)
     df_sa2 = pd.concat([df_sa2.reset_index(drop=True), cu2.reset_index(drop=True)], axis=1)
     cov2 = ["female", "anchor_age", "race_white", "race_black",
-            "log_baseline_cr", "ckd_proxy", "hours_from_icu_admit", "los_hours"] + list(cu2.columns)
+            "log_baseline_cr", "ckd_proxy", "hours_from_icu_admit"] + list(cu2.columns)
     X2 = df_sa2[cov2].values; A2 = df_sa2["treat"].values; Y2 = df_sa2["aki_flag"].values
     ps2, _, _ = fit_ps(X2, A2)
     keep2 = (ps2 >= 0.05) & (ps2 <= 0.95)
@@ -396,7 +400,7 @@ def main(parquet_path, n_boot=200):
 
     # Save results CSV
     res_df = pd.DataFrame(results)
-    csv_path = os.path.join(SCRIPT_DIR, "results_summary.csv")
+    csv_path = os.path.join(OUT_DIR, "results_summary.csv")
     res_df.to_csv(csv_path, index=False, float_format="%.5f")
     print(f"\n  Results saved → {csv_path}")
     print(res_df.to_string(index=False))

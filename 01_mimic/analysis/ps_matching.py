@@ -34,7 +34,11 @@ SEED = 42
 np.random.seed(SEED)
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-FIG_DIR    = os.path.join(SCRIPT_DIR, "figures")
+# Outputs go to $MIMIC_OUT (default: this folder). los_hours (total ICU LOS) is
+# post-treatment and is no longer adjusted for.
+OUT_DIR = os.environ.get("MIMIC_OUT", SCRIPT_DIR)
+os.makedirs(OUT_DIR, exist_ok=True)
+FIG_DIR    = os.path.join(OUT_DIR, "figures")
 os.makedirs(FIG_DIR, exist_ok=True)
 
 ENRICHED_COMORBIDITY_COLS = [
@@ -122,7 +126,7 @@ def prepare_cohort(parquet_path):
 
     base_cov = (
         ["female", "anchor_age", "race_white", "race_black",
-         "log_baseline_cr", "ckd_proxy", "hours_from_icu_admit", "los_hours"]
+         "log_baseline_cr", "ckd_proxy", "hours_from_icu_admit"]
         + list(cu_dummies.columns)
     )
     extra_cov = [c for c in ENRICHED_COMORBIDITY_COLS if c in cohort.columns]
@@ -221,7 +225,7 @@ def main(parquet_path, n_boot=200):
     # Fig 2: Love plot before/after matching
     print("  Generating balance love plot ...")
     num_cov = ["anchor_age", "female", "race_white", "race_black",
-               "log_baseline_cr", "ckd_proxy", "hours_from_icu_admit", "los_hours"]
+               "log_baseline_cr", "ckd_proxy", "hours_from_icu_admit"]
     num_cov = [c for c in num_cov if c in cohort_t.columns]
     smd_before = [smd(c, A_t, cohort_t) for c in num_cov]
     smd_after  = [smd(c, A_m, matched_df) for c in num_cov]
@@ -238,7 +242,7 @@ def main(parquet_path, n_boot=200):
     savefig("fig_matching_balance.png")
 
     # ── Append to results_summary.csv ─────────────────────────────────────────
-    csv_path = os.path.join(SCRIPT_DIR, "results_summary.csv")
+    csv_path = os.path.join(OUT_DIR, "results_summary.csv")
     new_row = pd.DataFrame([{
         "analysis": "PS Matching (1:1 NN caliper=0.2SD)",
         "n": n_pairs * 2,

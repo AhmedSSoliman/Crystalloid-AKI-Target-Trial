@@ -16,8 +16,8 @@ import numpy as np
 import pandas as pd
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-MIMIC_DIR = os.path.join(ROOT, "01_mimic", "analysis")
-IDL_DIR = os.path.join(ROOT, "02_idealist", "analysis")
+MIMIC_DIR = os.path.join(ROOT, "01_mimic", "analysis", "results_no_los")
+IDL_DIR = os.path.join(ROOT, "02_idealist", "analysis", "results_corrected")
 MIMIC_PARQUET = os.path.join(ROOT, "parquet", "cohort_enriched.parquet")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figure_data.json")
 

@@ -35,3 +35,8 @@ __pycache__/
 04_eicu/analysis/_cache/
 04_eicu/analysis/cohort_eicu.parquet
 04_eicu/analysis/__pycache__/
+
+# Corrected IDEALIST run: patient-level files
+02_idealist/analysis/results_corrected/fg_data_idealist.csv
+02_idealist/analysis/archive_superseded/fg_data_idealist.csv
+**/fg_data*.csv

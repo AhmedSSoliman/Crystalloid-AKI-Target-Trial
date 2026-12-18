@@ -9,43 +9,32 @@ creatinine-defined incident AKI using MIMIC-IV data.
 
 ## Data
 
-Input: `parquet/cohort_analytic.parquet` (44,767 ICU stays; 14,916 LR / 29,851 NS).
-No raw MIMIC-IV CSVs required — all analysis runs from this parquet.
-
-**Note:** Severity scores (SOFA, APACHE) and comorbidity flags are absent from the parquet
-and require re-extraction from raw MIMIC-IV chartevents/diagnoses_icd for the final analysis.
+Input: `CausalAI/parquet/cohort_enriched.parquet` (44,767 ICU stays; adds `cr_48h` for SA5).
+No raw MIMIC-IV CSVs required. Patient-level files are git-ignored.
 
 ## Methods
 
 | Step | Method |
 |---|---|
-| AKI outcome | KDIGO Stage 1: Cr rise ≥0.3 mg/dL (48h) OR ≥1.5× baseline (7d) |
-| Cohort restriction | Both creatinines available; baseline Cr ≤4.0 mg/dL (prevalent-AKI proxy) |
-| Propensity score | Logistic regression; trimmed to PS 0.05–0.95 |
-| Primary estimator | AIPW with 500-iteration bootstrap 95% CI |
-| Sensitivity analyses | SA1 no trim; SA2 stricter Cr≤2.0; SA3 death-or-AKI composite; SA4 IPTW-only |
+| AKI outcome | KDIGO Stage 1: Cr rise >=0.3 mg/dL (48h) or >=1.5x baseline (7d) |
+| Cohort restriction | Both creatinines available; baseline Cr <=4.0 mg/dL (prevalent-AKI proxy) |
+| Propensity score | Logistic regression; trimmed to PS 0.05-0.95, refit on trimmed cohort |
+| Covariates | Sex, age, race, baseline Cr (log), CKD proxy, hours from ICU admission, care unit. `los_hours` (total ICU stay) was removed on 2026-12-18 because it is measured after treatment |
+| Primary estimator | AIPW with 200-iteration bootstrap 95% CI |
+| Sensitivity analyses | SA1-SA8, PS matching (`ps_matching.py`), Fine-Gray and E-value (`extended_analyses.py`) |
 
 ## How to run
 
-```bash
-cd /blue/prismap-ai-core/Ahmed/DigitalTwins/MDT/CausalAI
-python3 causal_ai/analysis/full_analysis.py --parquet parquet/cohort_analytic.parquet
-```
+Submit `CausalAI/01_mimic/run_mimic_no_los.sh` with sbatch. It runs, in order:
+`full_analysis.py`, `sensitivity_analyses.py`, `ps_matching.py`, `extended_analyses.py`.
+Outputs go to `$MIMIC_OUT` (the job sets `results_no_los/`).
 
-Outputs:
-- `causal_ai/analysis/results_summary.csv` — primary + 4 sensitivity estimates
-- `causal_ai/analysis/figures/` — 5 publication-quality figures (300 DPI)
+## Folders
 
-## Outputs
-
-| File | Description |
+| Folder | Contents |
 |---|---|
-| `figures/fig_cohort_flow.png` | CONSORT-style cohort flow |
-| `figures/fig_ps_overlap.png` | Propensity score overlap by group |
-| `figures/fig_love_plot.png` | SMD love plot before/after IPTW |
-| `figures/fig_aipw_results.png` | Forest plot of all estimates |
-| `figures/fig_competing_events.png` | 7-day outcomes by fluid group |
-| `results_summary.csv` | Tabular results (RD, 95% CI, group risks) |
+| `results_no_los/` | Current results: `results_summary.csv`, `evalue_summary.csv`, `figures/` |
+| `archive_superseded_with_los/` | Earlier results that adjusted for `los_hours`. Do not cite |
 
 ## Limitations
 

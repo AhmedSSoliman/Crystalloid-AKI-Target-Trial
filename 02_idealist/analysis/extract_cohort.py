@@ -95,7 +95,7 @@ def load_fluids():
 def load_outcomes():
     """Load outcome_final: AKI flag + hospital mortality."""
     print("Loading outcome_final…")
-    cols = ["patient_deiden_id", "encounter_deiden_id_primary",
+    cols = ["patient_deiden_id", "encounter_deiden_id_primary", "or_case_num",
             "aki_surgery_7d_without_race_correction",
             "aki_surgery_3d_without_race_correction",
             "hospital_mortality",
@@ -197,8 +197,13 @@ def merge_cohort(or_cases, fluids, outcomes, variables):
           f"NS={first_fluid.fluid_type.eq('NS').sum():,}")
 
     # ── Step 2: join outcomes ──────────────────────────────────────────────────
-    cohort = first_fluid.merge(outcomes, on=["patient_deiden_id", "encounter_deiden_id_primary"],
-                               how="inner")
+    # outcome_final has one row per surgery, so the case number must be part of the key.
+    # Joining on the encounter alone gives each surgery the outcomes of every surgery in the stay.
+    outcomes = outcomes.copy()
+    first_fluid["or_case_num"] = first_fluid["or_case_num"].astype(str)
+    outcomes["or_case_num"]    = outcomes["or_case_num"].astype(str)
+    cohort = first_fluid.merge(outcomes, on=["patient_deiden_id", "encounter_deiden_id_primary", "or_case_num"],
+                               how="inner", validate="one_to_one")
     print(f"  After joining outcomes: {len(cohort):,}")
 
     # ── Step 3: join confounders ───────────────────────────────────────────────
@@ -209,11 +214,9 @@ def merge_cohort(or_cases, fluids, outcomes, variables):
         cohort["or_case_num"]    = cohort["or_case_num"].astype(str)
         cohort = cohort.merge(variables,
                               on=["encounter_deiden_id_primary", "or_case_num"],
-                              how="left", suffixes=("", "_vg"))
+                              how="left", suffixes=("", "_vg"), validate="one_to_one")
     else:
-        cohort = cohort.merge(variables.drop(columns=["or_case_num"], errors="ignore"),
-                              on="encounter_deiden_id_primary", how="left",
-                              suffixes=("", "_vg"))
+        raise KeyError("or_case_num is required to join confounders by surgery")
     print(f"  After joining confounders: {len(cohort):,}")
     return cohort
 
@@ -268,6 +271,9 @@ def main(out_path):
     cohort = merge_cohort(or_cases, fluids, outcomes, variables)
     cohort = apply_eligibility(cohort)
 
+    key = ["encounter_deiden_id_primary", "or_case_num"]
+    assert not cohort.duplicated(key).any(), "cohort must have one row per surgery"
+    print(f"Patients: {cohort.patient_deiden_id.nunique():,}")
     print(f"\nFinal cohort: {len(cohort):,} rows, {cohort.shape[1]} cols")
     print(f"LR: {cohort.fluid_type.eq('LR').sum():,}  "
           f"NS: {cohort.fluid_type.eq('NS').sum():,}")

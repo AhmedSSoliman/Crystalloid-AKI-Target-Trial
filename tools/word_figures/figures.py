@@ -15,8 +15,8 @@ from ooxml import Group, para, run, table
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 D = json.load(open(os.path.join(HERE, "figure_data.json")))
-MRES = pd.read_csv(os.path.join(ROOT, "01_mimic", "analysis", "results_summary.csv"))
-IRES = pd.read_csv(os.path.join(ROOT, "02_idealist", "analysis", "results_summary_idealist.csv"))
+MRES = pd.read_csv(os.path.join(ROOT, "01_mimic", "analysis", "results_no_los", "results_summary.csv"))
+IRES = pd.read_csv(os.path.join(ROOT, "02_idealist", "analysis", "results_corrected", "results_summary_idealist.csv"))
 ERES = pd.read_csv(os.path.join(ROOT, "04_eicu", "analysis", "results_summary_eicu.csv"))
 
 LR, NS, RED, GRY, GRN, DARK, AMBER = "1565C0", "E65100", "B71C1C", "546E7A", "2E7D32", "37474F", "F9A825"

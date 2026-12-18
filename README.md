@@ -35,9 +35,8 @@ Crystalloid-AKI-Target-Trial/
 │   │   ├── sensitivity_analyses.py   # SA5–SA10, PS matching, Fine-Gray, E-value
 │   │   ├── make_figures.py           # Individual publication figures
 │   │   ├── make_paper_figures.py     # 4 composite panels (300 DPI)
-│   │   ├── results_summary.csv       # 14 analysis results
-│   │   ├── evalue_summary.csv        # E-value
-│   │   └── figures/                  # All figures (panels/ + standalone/)
+│   │   ├── results_no_los/           # Current results (no los_hours): CSVs + figures/
+│   │   └── archive_superseded_with_los/  # Earlier results, do not cite
 │   ├── proposal/                     # Initial and formal proposals, requirements, slides
 │   ├── manuscript/
 │   │   └── manuscript.docx           # Full MIMIC paper
@@ -51,10 +50,8 @@ Crystalloid-AKI-Target-Trial/
 │   │   ├── full_analysis.py          # AIPW primary + SA1–6a
 │   │   ├── sensitivity_analyses.py   # SA5, SA7–9, PS matching, Fine-Gray, E-value
 │   │   ├── make_figures_idealist.py  # 7 publication figures
-│   │   ├── results_summary_idealist.csv
-│   │   ├── balance_idealist.csv
-│   │   ├── evalue_summary_idealist.csv
-│   │   └── figures/                  # 7 figures
+│   │   ├── results_corrected/        # Current results (2026-12-15 fix): CSVs + figures/
+│   │   └── archive_superseded/       # Pre-fix results, do not cite
 │   ├── manuscript/
 │   │   └── manuscript_idealist.docx  # Full IDEALIST paper
 │   └── run_idealist.sh               # HiPerGator sbatch master script
@@ -165,75 +162,77 @@ SA1: No PS trimming · SA2: Stricter Cr ≤ 2.0 · SA3: Composite death-or-AKI �
 
 ### MIMIC-IV Figures (01_mimic)
 
+*Being regenerated without `los_hours` (job 55881367). Earlier figures are in `01_mimic/analysis/archive_superseded_with_los/`.*
+
 **Panel 1 — Study Design & Cohort Flow**
 
-![MIMIC Panel 1](01_mimic/analysis/figures/panels/panel_1_design.png)
+![MIMIC Panel 1](01_mimic/analysis/results_no_los/figures/panels/panel_1_design.png)
 
 ---
 
 **Panel 2 — Propensity Score Balance**
 
-![MIMIC Panel 2](01_mimic/analysis/figures/panels/panel_2_balance.png)
+![MIMIC Panel 2](01_mimic/analysis/results_no_los/figures/panels/panel_2_balance.png)
 
 ---
 
 **Panel 3 — Treatment Effect Estimates**
 
-![MIMIC Panel 3](01_mimic/analysis/figures/panels/panel_3_effects.png)
+![MIMIC Panel 3](01_mimic/analysis/results_no_los/figures/panels/panel_3_effects.png)
 
 ---
 
 **Panel 4 — Competing Events (Fine-Gray)**
 
-![MIMIC Panel 4](01_mimic/analysis/figures/panels/panel_4_competing.png)
+![MIMIC Panel 4](01_mimic/analysis/results_no_los/figures/panels/panel_4_competing.png)
 
 ---
 
 **Causal DAG**
 
-![Causal DAG](01_mimic/analysis/figures/fig_causal_dag.png)
+![Causal DAG](01_mimic/analysis/results_no_los/figures/fig_causal_dag.png)
 
 ---
 
 **Propensity Score Overlap**
 
-![PS Overlap MIMIC](01_mimic/analysis/figures/fig_ps_overlap.png)
+![PS Overlap MIMIC](01_mimic/analysis/results_no_los/figures/fig_ps_overlap.png)
 
 ---
 
 **Love Plot — Covariate Balance**
 
-![Love Plot MIMIC](01_mimic/analysis/figures/fig_love_plot.png)
+![Love Plot MIMIC](01_mimic/analysis/results_no_los/figures/fig_love_plot.png)
 
 ---
 
 **AIPW Primary Estimates + Sensitivity Analyses**
 
-![AIPW Results MIMIC](01_mimic/analysis/figures/fig_aipw_results.png)
+![AIPW Results MIMIC](01_mimic/analysis/results_no_los/figures/fig_aipw_results.png)
 
 ---
 
 **Subgroup Forest Plot**
 
-![Subgroup Forest MIMIC](01_mimic/analysis/figures/fig_subgroup_forest.png)
+![Subgroup Forest MIMIC](01_mimic/analysis/results_no_los/figures/fig_subgroup_forest.png)
 
 ---
 
 **Cumulative Incidence Functions (Competing Risks)**
 
-![CIF MIMIC](01_mimic/analysis/figures/fig_cif_competing.png)
+![CIF MIMIC](01_mimic/analysis/results_no_los/figures/fig_cif_competing.png)
 
 ---
 
 **E-Value Sensitivity**
 
-![E-Value MIMIC](01_mimic/analysis/figures/fig_evalue.png)
+![E-Value MIMIC](01_mimic/analysis/results_no_los/figures/fig_evalue.png)
 
 ---
 
 **PS Matching Balance**
 
-![Matching Balance MIMIC](01_mimic/analysis/figures/fig_matching_balance.png)
+![Matching Balance MIMIC](01_mimic/analysis/results_no_los/figures/fig_matching_balance.png)
 
 ---
 
@@ -241,43 +240,43 @@ SA1: No PS trimming · SA2: Stricter Cr ≤ 2.0 · SA3: Composite death-or-AKI �
 
 **Cohort Flow Diagram**
 
-![Cohort Flow IDEALIST](02_idealist/analysis/figures/fig_cohort_flow_idealist.png)
+![Cohort Flow IDEALIST](02_idealist/analysis/results_corrected/figures/fig_cohort_flow_idealist.png)
 
 ---
 
 **Propensity Score Overlap**
 
-![PS Overlap IDEALIST](02_idealist/analysis/figures/fig_ps_overlap_idealist.png)
+![PS Overlap IDEALIST](02_idealist/analysis/results_corrected/figures/fig_ps_overlap_idealist.png)
 
 ---
 
 **Love Plot — Covariate Balance**
 
-![Love Plot IDEALIST](02_idealist/analysis/figures/fig_love_plot_idealist.png)
+![Love Plot IDEALIST](02_idealist/analysis/results_corrected/figures/fig_love_plot_idealist.png)
 
 ---
 
 **AIPW Primary Estimates + Sensitivity Analyses**
 
-![AIPW Results IDEALIST](02_idealist/analysis/figures/fig_aipw_results_idealist.png)
+![AIPW Results IDEALIST](02_idealist/analysis/results_corrected/figures/fig_aipw_results_idealist.png)
 
 ---
 
 **Subgroup Forest Plot**
 
-![Subgroup Forest IDEALIST](02_idealist/analysis/figures/fig_subgroup_forest_idealist.png)
+![Subgroup Forest IDEALIST](02_idealist/analysis/results_corrected/figures/fig_subgroup_forest_idealist.png)
 
 ---
 
 **Cumulative Incidence Functions (Competing Risks)**
 
-![CIF IDEALIST](02_idealist/analysis/figures/fig_cif_idealist.png)
+![CIF IDEALIST](02_idealist/analysis/results_corrected/figures/fig_cif_idealist.png)
 
 ---
 
 **E-Value Sensitivity**
 
-![E-Value IDEALIST](02_idealist/analysis/figures/fig_evalue_idealist.png)
+![E-Value IDEALIST](02_idealist/analysis/results_corrected/figures/fig_evalue_idealist.png)
 
 ---
 

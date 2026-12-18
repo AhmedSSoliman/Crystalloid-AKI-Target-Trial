@@ -46,7 +46,11 @@ SEED = 42
 np.random.seed(SEED)
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-FIG_DIR    = os.path.join(SCRIPT_DIR, "figures")
+# Outputs go to $MIMIC_OUT (default: this folder). los_hours (total ICU LOS) is
+# post-treatment and is no longer adjusted for.
+OUT_DIR = os.environ.get("MIMIC_OUT", SCRIPT_DIR)
+os.makedirs(OUT_DIR, exist_ok=True)
+FIG_DIR    = os.path.join(OUT_DIR, "figures")
 os.makedirs(FIG_DIR, exist_ok=True)
 
 LR_COL = "#1565C0"
@@ -100,7 +104,7 @@ def prepare_base(df, cr_threshold=4.0):
     cohort = pd.concat([cohort.reset_index(drop=True), cu.reset_index(drop=True)], axis=1)
 
     base_cov = (["female", "anchor_age", "race_white", "race_black",
-                 "log_baseline_cr", "ckd_proxy", "hours_from_icu_admit", "los_hours"]
+                 "log_baseline_cr", "ckd_proxy", "hours_from_icu_admit"]
                 + list(cu.columns))
     extra = [c for c in ENRICHED_COLS if c in cohort.columns]
     return cohort.reset_index(drop=True), base_cov + extra
@@ -409,7 +413,7 @@ def main(parquet_path, n_boot=200):
     cohort, cov_cols = prepare_base(df)
     print(f"Cohort: {len(cohort):,} rows, {len(cov_cols)} covariates")
 
-    csv_path = os.path.join(SCRIPT_DIR, "results_summary.csv")
+    csv_path = os.path.join(OUT_DIR, "results_summary.csv")
 
     # ── E-value: read the primary AIPW result from the CSV ────────────────────
     print("\n[1] E-value for primary AIPW result")
@@ -430,7 +434,7 @@ def main(parquet_path, n_boot=200):
                 "rr": ev["rr"], "rr_lower": ev["rr_lower"], "rr_upper": ev["rr_upper"],
                 "evalue_point": ev["evalue_point"], "evalue_ci": ev["evalue_ci"],
                 "crosses_null": ev["crosses_null"],
-            }]).to_csv(os.path.join(SCRIPT_DIR, "evalue_summary.csv"), index=False)
+            }]).to_csv(os.path.join(OUT_DIR, "evalue_summary.csv"), index=False)
             print(f"  wrote evalue_summary.csv")
             plot_evalue(ev)
         else:

@@ -22,6 +22,7 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 from matplotlib.gridspec import GridSpec
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+SCRIPT_DIR = os.environ.get("IDEALIST_OUT", os.path.join(SCRIPT_DIR, "results_corrected"))
 FIG_DIR    = os.path.join(SCRIPT_DIR, "figures")
 os.makedirs(FIG_DIR, exist_ok=True)
 

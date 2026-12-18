@@ -36,7 +36,11 @@ SEED = 42
 np.random.seed(SEED)
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-FIG_DIR    = os.path.join(SCRIPT_DIR, "figures")
+# Outputs go to $MIMIC_OUT (default: this folder). los_hours (total ICU LOS) is
+# post-treatment and is no longer adjusted for.
+OUT_DIR = os.environ.get("MIMIC_OUT", SCRIPT_DIR)
+os.makedirs(OUT_DIR, exist_ok=True)
+FIG_DIR    = os.path.join(OUT_DIR, "figures")
 os.makedirs(FIG_DIR, exist_ok=True)
 
 ENRICHED_COMORBIDITY_COLS = [
@@ -114,7 +118,7 @@ def prepare_base(df, cr_threshold=4.0, outcome="aki_flag"):
 
     base_cov = (
         ["female", "anchor_age", "race_white", "race_black",
-         "log_baseline_cr", "ckd_proxy", "hours_from_icu_admit", "los_hours"]
+         "log_baseline_cr", "ckd_proxy", "hours_from_icu_admit"]
         + list(cu_dummies.columns)
     )
     extra_cov = [c for c in ENRICHED_COMORBIDITY_COLS if c in cohort.columns]
@@ -208,7 +212,7 @@ def prepare_base_from_cohort(sub):
     cohort = pd.concat([cohort.reset_index(drop=True), cu_dummies.reset_index(drop=True)], axis=1)
     base_cov = (
         ["female", "anchor_age", "race_white", "race_black",
-         "log_baseline_cr", "ckd_proxy", "hours_from_icu_admit", "los_hours"]
+         "log_baseline_cr", "ckd_proxy", "hours_from_icu_admit"]
         + list(cu_dummies.columns)
     )
     extra = [c for c in ENRICHED_COMORBIDITY_COLS if c in cohort.columns]
@@ -379,7 +383,7 @@ def main(parquet_path, n_boot=200):
     cohort, cov_cols = prepare_base(df)
     print(f"  Primary cohort: {len(cohort):,} rows")
 
-    csv_path = os.path.join(SCRIPT_DIR, "results_summary.csv")
+    csv_path = os.path.join(OUT_DIR, "results_summary.csv")
     all_new_rows = []
 
     # SA5: short window

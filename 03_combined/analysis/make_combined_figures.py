@@ -22,8 +22,8 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 FIG_DIR    = os.path.join(SCRIPT_DIR, "figures")
 os.makedirs(FIG_DIR, exist_ok=True)
 
-MIMIC_CSV    = "/blue/prismap-ai-core/Ahmed/DigitalTwins/MDT/CausalAI/causal_ai/analysis/results_summary.csv"
-IDEALIST_CSV = "/blue/prismap-ai-core/Ahmed/DigitalTwins/MDT/CausalAI/idealist_causal/analysis/results_summary_idealist.csv"
+MIMIC_CSV    = "/blue/prismap-ai-core/Ahmed/DigitalTwins/MDT/CausalAI/01_mimic/analysis/results_no_los/results_summary.csv"
+IDEALIST_CSV = "/blue/prismap-ai-core/Ahmed/DigitalTwins/MDT/CausalAI/02_idealist/analysis/results_corrected/results_summary_idealist.csv"
 
 LR_COL  = "#1565C0"
 NS_COL  = "#E65100"
