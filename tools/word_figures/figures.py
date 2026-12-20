@@ -403,7 +403,7 @@ def dag(pt):
             {"text": "Measured confounders (L), adjusted", "bold": True, "pt": pt},
             "Age, sex, race · ICU type · baseline creatinine, CKD",
             "Comorbidities · illness severity (GCS, HR, SpO₂, vasopressors)",
-            "Hours to first fluid · ICU LOS at t₀ · calendar year"])
+            "Hours to first fluid · creatinine trajectory · calendar year"])
         g.shape(*A, prst="roundRect", adj=12000, fill="BBDEFB", line=LR, lw=2.0, pt=pt,
                 text=[{"text": "Exposure (A)", "bold": True}, "Initial ICU fluid: LR vs NS"])
         g.shape(*Y, prst="roundRect", adj=12000, fill="FFCDD2", line="C62828", lw=2.0, pt=pt,
