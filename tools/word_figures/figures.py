@@ -551,7 +551,7 @@ def comb_table1(pt):
         rows = [["Characteristic", "MIMIC-IV (critical care)", "IDEALIST (perioperative)"],
                 {"section": "Cohorts"},
                 ["   Eligible cohort, n", f"{m['ps_full']['n']:,}", f"{i['ps_full']['n']:,}"],
-                ["   PS-trimmed analytic cohort, n", f"{m['ps_trim']['n']:,}", f"{i['ps_trim']['n']:,}"],
+                ["   PS-trimmed analytic cohort, n", f"{m['flow']['n_analytic']:,}", f"{i['flow']['n_analytic']:,}"],
                 ["   LR arm (eligible), n (%)", ma[0], ia[0]],
                 ["   NS arm (eligible), n (%)", ma[1], ia[1]],
                 ["   Covariates with |SMD| < 0.1 after IPTW", bal(m["love"]), bal(i["love"])],

@@ -94,9 +94,8 @@ def fig_cross_cohort_forest():
     idl_dict = {r["label"]: r for r in idl_rows}
     labels = [l for l in shared_labels if l in mim_dict and l in idl_dict]
 
-    fig, axes = plt.subplots(1, 2, figsize=(16, max(5, len(labels)*0.6)),
-                             sharey=True)
-    fig.subplots_adjust(wspace=0.05)
+    fig, axes = plt.subplots(1, 2, figsize=(18, max(5, len(labels)*0.8)))
+    fig.subplots_adjust(wspace=0.25, left=0.1, right=0.98)
 
     for ax, rows_dict, cohort, col in [
         (axes[0], mim_dict, "MIMIC-IV (Critical Care)", MIM_COL),
@@ -109,16 +108,16 @@ def fig_cross_cohort_forest():
             c = RED_SIG if sig else col
             ax.plot([r["lo"], r["hi"]], [i, i], color=c, lw=2.0)
             ax.scatter(r["rd"], i, color=c, s=55, zorder=5)
-            ax.text(r["hi"] + 0.05, i,
+            ax.text(r["rd"], i + 0.28, 
                     f"n={r['n']:,}  {r['rd']:+.2f} ({r['lo']:+.2f},{r['hi']:+.2f})",
-                    va="center", fontsize=8)
+                    va="center", ha="center", fontsize=8)
         ax.axvline(0, color="black", lw=1.2, ls="--", alpha=0.5)
         ax.set_xlabel("Risk Difference LR − NS (pp)")
         ax.set_title(cohort, fontweight="bold", fontsize=12)
         ax.set_yticks(y)
 
     axes[0].set_yticklabels(labels, fontsize=10)
-    axes[1].set_yticklabels([])
+    axes[1].set_yticklabels(labels, fontsize=10)
 
     fig.suptitle("Cross-Cohort Comparison: LR vs NS Risk Differences\n"
                  "MIMIC-IV (Critical Care) vs IDEALIST (Perioperative Surgery)",
@@ -148,7 +147,7 @@ def fig_primary_comparison():
     ax.scatter(mp.rd*100, 1, color=MIM_COL, s=100, zorder=5)
     ax.text(mp.rd_upper*100 + 0.1, 1,
             f"MIMIC-IV  RD {mp.rd*100:+.2f} pp  (95% CI {mp.rd_lower*100:+.2f}, {mp.rd_upper*100:+.2f})\n"
-            f"n={int(mp.n):,}  LR {mp.risk_lr*100:.1f}%  NS {mp.risk_ns*100:.1f}%  E-value 1.08",
+            f"n={int(mp.n):,}  LR {mp.risk_lr*100:.1f}%  NS {mp.risk_ns*100:.1f}%  E-value 1.25",
             va="center", fontsize=10, color=MIM_COL)
 
     # IDEALIST
@@ -156,7 +155,7 @@ def fig_primary_comparison():
     ax.scatter(ip.rd*100, 0, color=IDL_COL, s=100, zorder=5)
     ax.text(ip.rd_upper*100 + 0.1, 0,
             f"IDEALIST  RD {ip.rd*100:+.2f} pp  (95% CI {ip.rd_lower*100:+.2f}, {ip.rd_upper*100:+.2f})\n"
-            f"n={int(ip.n):,}  LR {ip.risk_lr*100:.1f}%  NS {ip.risk_ns*100:.1f}%  E-value 1.32",
+            f"n={int(ip.n):,}  LR {ip.risk_lr*100:.1f}%  NS {ip.risk_ns*100:.1f}%  E-value 1.26",
             va="center", fontsize=10, color=IDL_COL)
 
     ax.axvline(0, color="black", lw=1.5, ls="--", alpha=0.6)
@@ -180,26 +179,26 @@ def fig_unified_table1():
         "Characteristic": [
             "Total eligible", "PS-trimmed analytic cohort",
             "LR arm, n (%)", "NS arm, n (%)",
-            "Unadjusted AKI rate — LR", "Unadjusted AKI rate — NS",
+            "Unadjusted AKI rate, LR", "Unadjusted AKI rate, NS",
             "Adjusted AKI RD (pp)", "95% CI",
             "E-value", "Fine-Gray sHR (95% CI)",
             "PS AUC", "Covariates balanced |SMD|<0.1",
         ],
         "MIMIC-IV (Critical Care)": [
-            "41,383", "38,266",
+            "41,383", "38,320",
             "14,309 (34.6%)", "27,074 (65.4%)",
-            "22.2%", "22.4%",
-            "−0.13", "(−1.31, +0.87)",
-            "1.08 (crosses null)", "1.02 (0.96–1.08)",
-            "~0.70", "40/40",
+            "26.6%", "20.1%",
+            "-0.91", "(-1.86, +0.14)",
+            "1.25 (CI limit 1.00)", "0.98 (0.93-1.04)",
+            "0.837", "37/37",
         ],
         "IDEALIST (Perioperative)": [
-            "250,532", "232,539",
-            "148,912 (59.0%)", "101,620 (41.0%)",
-            "11.9%", "15.7%",
-            "−0.93", "(−0.91, −0.07)",
-            "1.32 (does not cross null)", "0.956 (0.931–0.982)",
-            "~0.65", "40/40",
+            "144,021 surgeries", "122,900",
+            "89,055 (61.8%)", "54,966 (38.2%)",
+            "9.6%", "12.1%",
+            "+0.50", "(+0.05, +0.88)",
+            "1.26 (CI limit 1.07)", "1.045 (0.996-1.096)",
+            "0.863", "148/148",
         ],
     }
     df = pd.DataFrame(data)

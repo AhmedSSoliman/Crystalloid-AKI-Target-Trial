@@ -6,23 +6,23 @@ mainfont: "Arial"
 linestretch: 2.0
 ---
 
-# Setting-Specific Effects of Initial Crystalloid Choice on Acute Kidney Injury: A Multi-Cohort Target-Trial Emulation in Critical Care and Perioperative Surgery
+# Lactated Ringer's Versus Normal Saline as the Initial Crystalloid and Acute Kidney Injury: A Multi-Cohort Target-Trial Emulation in Critical Care and Perioperative Surgery
 
 **Authors:** Ahmed Soliman · Daling Shi  
 **Affiliation:** University of Florida, Gainesville, FL  
-**Date:** November 2026
+**Date:** December 2026
 
 ---
 
 ## Abstract
 
-**Background.** Whether selecting Lactated Ringer's (LR) rather than 0.9% normal saline (NS) as the first intravenous crystalloid prevents acute kidney injury (AKI) remains unresolved. Randomized trials of balanced-solution policies have reported conflicting results and do not isolate the initial-choice effect. No study has compared this effect across care settings.
+**Background.** Whether selecting Lactated Ringer's (LR) rather than 0.9% normal saline (NS) as the first intravenous crystalloid prevents acute kidney injury (AKI) remains unresolved. Randomized trials of balanced-solution policies have reported conflicting results and do not isolate the effect of the initial choice.
 
-**Methods.** We conducted parallel target-trial emulations in two independent cohorts: MIMIC-IV (critical care, n=38,266 PS-trimmed) and IDEALIST (perioperative surgery, n=232,539 PS-trimmed). Time zero was ICU admission (MIMIC) or surgery start (IDEALIST); exposure was the first standalone LR or NS. The outcome was KDIGO-defined incident AKI within seven days. The estimand was the LR-minus-NS adjusted risk difference (RD), estimated by augmented inverse-probability weighting (AIPW) with propensity-score trimming and bootstrap confidence intervals. Pre-specified sensitivity, subgroup, competing-risks, and unmeasured-confounding analyses accompanied each primary estimate. The critical-care result was replicated in the multicenter eICU Collaborative Research Database (90 hospitals, n=9,660 PS-trimmed) with hospital indicators in both models and a hospital-cluster bootstrap.
+**Methods.** We conducted parallel target-trial emulations in two cohorts: MIMIC-IV (critical care, 41,383 eligible ICU stays) and IDEALIST (perioperative surgery, 144,021 eligible surgeries in 104,082 patients). Time zero was the start of the first qualifying crystalloid (MIMIC) or surgery start (IDEALIST); exposure was the first standalone LR or NS. The outcome was KDIGO creatinine-defined incident AKI within seven days. The estimand was the LR-minus-NS risk difference (RD), estimated by augmented inverse-probability weighting (AIPW) after propensity-score (PS) trimming to [0.05, 0.95], with bootstrap confidence intervals (patient-cluster bootstrap in IDEALIST). Prespecified sensitivity, subgroup, matching, competing-risks and E-value analyses accompanied each primary estimate. The critical-care analysis was repeated in the multicenter eICU Collaborative Research Database (90 hospitals) with hospital indicators and a hospital-cluster bootstrap.
 
-**Results.** In MIMIC-IV, the adjusted RD was −0.13 percentage points (pp) (95% CI −1.31 to +0.87) — a precise null. In IDEALIST, the adjusted RD was −0.93 pp (95% CI −0.91 to −0.07) — a small but significant protective effect of LR. Both results were consistent across all pre-specified sensitivity analyses. E-values were 1.08 (MIMIC, crosses null) and 1.32 (IDEALIST, does not cross null). Fine-Gray subdistribution hazard ratios were 1.02 (MIMIC, null) and 0.956 (IDEALIST, significant). In eICU, the adjusted RD was +2.11 pp (95% CI −1.66 to +5.80) and the Fine-Gray subdistribution hazard ratio was 0.942 (0.799 to 1.112), replicating the critical-care null. ICU-type heterogeneity was observed in MIMIC (MICU: −4.69 pp); surgery-type heterogeneity was observed in IDEALIST (Orthopedic: +0.69 pp favoring NS; Burn: −2.10 pp favoring LR).
+**Results.** In MIMIC-IV (n=38,320 after trimming), the adjusted RD was −0.91 percentage points (pp) (95% CI −1.86 to +0.14). In IDEALIST (n=122,900 after trimming), the adjusted RD was +0.50 pp (95% CI +0.05 to +0.88), a small difference that did not favor LR. In eICU (n=9,660 after trimming), the adjusted RD was +2.11 pp (95% CI −1.66 to +5.80). Fine-Gray subdistribution hazard ratios were 0.98 (0.93 to 1.04) in MIMIC-IV, 1.045 (0.996 to 1.096) in IDEALIST and 0.94 (0.80 to 1.11) in eICU. Sensitivity analyses gave estimates between −1.2 and +0.8 pp for AKI in every cohort; none showed a clinically meaningful benefit of LR. Two IDEALIST subgroups (elective surgery and women) showed higher AKI risk with LR and are treated as exploratory.
 
-**Conclusions.** The effect of initial crystalloid choice on seven-day AKI differs by clinical setting: null in critical care (replicated across 90 eICU hospitals), protective for LR in perioperative surgery. This setting-specific heterogeneity is robust to sensitivity analyses and not easily attributable to unmeasured confounding in IDEALIST. Perioperative fluid protocols may benefit from preferential LR use as the initial crystalloid.
+**Conclusions.** Across three cohorts covering critical care and perioperative surgery, choosing LR rather than NS as the first crystalloid did not meaningfully lower seven-day AKI risk. All primary estimates lay within about 1 pp of zero in the two large cohorts. These results do not support initial crystalloid choice as a lever for AKI prevention.
 
 ---
 
@@ -30,23 +30,20 @@ linestretch: 2.0
 
 ### 1.1 Background
 
-Acute kidney injury (AKI) is among the most common and consequential complications of both critical illness and surgery, affecting 10–50% of ICU patients and 5–30% of surgical patients depending on acuity and procedure type.[1,2] Crystalloid resuscitation is a universal inpatient intervention, and the composition of that crystalloid — specifically the choice between Lactated Ringer's (LR) and 0.9% normal saline (NS) — has become a focus of clinical investigation driven by NS's supraphysiologic chloride content and its potential to cause hyperchloremic metabolic acidosis and renal vasoconstriction.[3]
+Acute kidney injury (AKI) is among the most common and consequential complications of critical illness and surgery.[1,2] Crystalloid resuscitation is a near-universal inpatient intervention, and the choice between Lactated Ringer's (LR) and 0.9% normal saline (NS) has drawn attention because the supraphysiologic chloride content of NS may cause hyperchloremic acidosis and renal vasoconstriction.[3]
 
-Two large pragmatic randomized trials — SMART[4] and PLUS[5] — evaluated balanced crystalloid policies versus saline-dominant strategies. SMART reported lower major adverse kidney events with balanced solutions among critically ill adults; PLUS found no difference in 90-day mortality. Neither trial isolated the causal effect of selecting LR rather than NS as the first administered crystalloid — the moment of maximal clinical equipoise — because both randomized on a policy that permitted subsequent switching.
+Large pragmatic randomized trials have compared balanced crystalloid policies with saline. SMART reported fewer major adverse kidney events with balanced solutions among critically ill adults,[9] SALT-ED reported a similar finding in non-critically ill emergency department patients,[4] and PLUS found no difference in 90-day mortality.[5] These trials randomized a fluid policy that applied to all subsequent fluid, so they do not isolate the effect of the first crystalloid chosen, the point at which clinicians most often make an explicit choice.
 
-### 1.2 Gap and Rationale
+### 1.2 Rationale
 
-A target-trial emulation of the initial-choice decision addresses this gap directly. By defining time zero as the first qualifying crystalloid administration and assigning exposure by that fluid regardless of subsequent changes, we emulate the trial that assigns treatment at the clinically relevant decision point.[6] Applying this framework to two independent cohorts — one critical care, one perioperative — allows us to test whether the effect is setting-specific, a question no existing trial or observational study has addressed.
+A target-trial emulation of the initial-choice decision addresses this question directly. By defining time zero at the first qualifying crystalloid and assigning exposure by that fluid regardless of later changes, we emulate a trial that randomizes at the clinically relevant decision point.[6] Applying the same framework to a critical-care cohort, a perioperative cohort and a multicenter critical-care cohort tests whether any effect is consistent across settings.
 
 ### 1.3 Contributions of This Work
 
-1. We provide the first head-to-head target-trial emulation of initial crystalloid choice comparing critical care (MIMIC-IV, n=41,383 eligible) and perioperative surgery (IDEALIST, n=250,532 eligible).
-2. We use a doubly-robust AIPW estimator with identical structural specifications in both cohorts, enabling direct cross-cohort comparison.
-3. We prespecify and report seven sensitivity analyses, three subgroup analyses, 1:1 PS matching, Fine-Gray competing-risks analysis, and E-value sensitivity in each cohort.
-4. We demonstrate setting-specific heterogeneity: a null in critical care and a protective LR signal in perioperative surgery.
-5. We characterize sub-setting heterogeneity: ICU-type modification in MIMIC and surgery-type modification in IDEALIST.
-6. We replicate the critical-care analysis in a multicenter cohort (eICU, 90 US hospitals) to test whether the single-center MIMIC null generalizes.
-7. We provide a mechanistic framework explaining why crystalloid composition may matter more in the perioperative than the critical-care context.
+1. Parallel target-trial emulations of initial crystalloid choice in critical care (MIMIC-IV) and perioperative surgery (IDEALIST), using the same estimand, trimming rule and AIPW estimator.
+2. An external multicenter replication of the critical-care analysis in eICU (90 US hospitals) with hospital-level adjustment and a hospital-cluster bootstrap.
+3. A prespecified set of sensitivity, subgroup, PS-matching, Fine-Gray and E-value analyses in each cohort.
+4. A direct statistical comparison of the cohort-specific estimates.
 
 ---
 
@@ -54,64 +51,63 @@ A target-trial emulation of the initial-choice decision addresses this gap direc
 
 ### 2.1 Data Sources
 
-**MIMIC-IV** is a freely accessible critical-care database from Beth Israel Deaconess Medical Center encompassing over 300,000 ICU admissions from 2008 to 2019.[7] We used structured fluid, laboratory, diagnosis, and outcome tables.
+**MIMIC-IV** is a freely accessible critical-care database from Beth Israel Deaconess Medical Center covering ICU admissions from 2008 to 2019.[7] We used structured fluid, laboratory, diagnosis and outcome tables.
 
-**IDEALIST** is a University of Florida Health perioperative database linking OR case records, medication administration, laboratory values, and clinical outcomes for surgical encounters between 2012 and 2024. The Variable_Generation module provides 408 pre-built perioperative covariates per case. AKI outcomes are from the validated outcome-generation pipeline (`aki_surgery_7d_without_race_correction`).
+**IDEALIST** is a University of Florida Health perioperative database linking operating-room case records, medication administration, laboratory values and clinical outcomes for surgical encounters between 2012 and 2024. AKI outcomes come from the validated outcome pipeline (`aki_surgery_7d_without_race_correction`) and were linked to each surgery by its case number.
 
 **eICU Collaborative Research Database (v2.0)** contains 200,859 ICU stays from 208 US hospitals admitted in 2014 and 2015.[16] We used it as an external, multicenter replication of the critical-care emulation. Fluid exposure came from the intake/output and infusion tables; each free-text fluid label was classified by hand, and antibiotic piggybacks, drug carriers, potassium-added and other mixed fluids were excluded. Because first-fluid choice in eICU is driven mainly by hospital, hospital indicators (hospitals with at least 100 eligible stays) were added to the propensity and outcome models, all covariates were restricted to values measured at or before time zero, and confidence intervals came from a 200-replicate bootstrap that resamples hospitals. Fine-Gray analysis used the timestamp of the first creatinine meeting KDIGO criteria.
 
 ### 2.2 Target Trial Specification
 
-We followed the target-trial emulation framework of Hernán and Robins.[6] The emulated trial would randomize eligible patients to receive either LR or NS as the first administered standalone crystalloid, with subsequent fluid management proceeding as usual.
+We followed the target-trial emulation framework of Hernán and Robins.[6] The emulated trial would randomize eligible patients to receive either LR or NS as the first standalone crystalloid, with later fluid management proceeding as usual.
 
-**Eligibility — MIMIC:** Adults in their first ICU stay whose first qualifying standalone LR or NS administration began within 24 hours of ICU admission, with a measured baseline creatinine ≤4.0 mg/dL and an incident AKI outcome available.
+**Eligibility, MIMIC-IV:** Adults in their first ICU stay (one stay per patient) who received a qualifying standalone LR or NS, with a measured baseline creatinine of 4.0 mg/dL or less and a follow-up creatinine available.
 
-**Eligibility — IDEALIST:** Adult surgical patients with at least one intraoperative standalone LR or NS administered within the operative window (surgery start −2h to surgery stop +1h), with a measured baseline creatinine ≤4.0 mg/dL and a 7-day AKI outcome available.
+**Eligibility, IDEALIST:** Adult surgeries with at least one standalone LR or NS administered within the operative window (surgery start minus 2 hours to surgery stop plus 1 hour), with a baseline creatinine of 4.0 mg/dL or less and a 7-day AKI outcome available. Patients could contribute more than one surgery; analyses accounted for this by resampling patients.
 
-**Time zero:** First qualifying crystalloid administration (MIMIC) / surgery start datetime (IDEALIST).
+**Time zero:** Start of the first qualifying crystalloid (MIMIC-IV) or surgery start (IDEALIST).
 
-**Exposure:** Treatment arm assigned by identity of first qualifying crystalloid (LR or NS). Fluid classification used `iv_class` in MIMIC and `med_order_display_name` text patterns in IDEALIST (where `iv_class` mislabels LR as "saline").
+**Exposure:** Identity of the first qualifying crystalloid (LR or NS). Fluids were classified using `iv_class` in MIMIC-IV and `med_order_display_name` text patterns in IDEALIST, where `iv_class` mislabels LR as saline.
 
-**Outcome:** Incident AKI within seven days of time zero, defined by KDIGO Stage ≥1 criteria: serum creatinine rise ≥0.3 mg/dL within 48 hours, or ≥1.5× the pretreatment reference within 7 days.
+**Outcome:** Incident AKI within seven days of time zero, defined by KDIGO stage 1 or higher creatinine criteria: a rise of at least 0.3 mg/dL within 48 hours, or at least 1.5 times the pretreatment reference within 7 days.[10]
 
-**Causal contrast:** LR-minus-NS adjusted risk difference (RD) under the assigned fluid regardless of subsequent switching.
+**Causal contrast:** LR-minus-NS risk difference under the assigned first fluid, regardless of later switching.
 
-### 2.3 Propensity Score Models
+### 2.3 Confounder Adjustment
 
-We fit logistic regression models (SAGA solver, L2 regularization C=1.0) for each cohort.
+All covariates were measured before time zero. Variables measured after time zero, including total ICU length of stay, were excluded.
 
-**MIMIC confounders (n=~30):** Demographics (age, sex, race, ethnicity), baseline kidney function (creatinine, eGFR), comorbidities (diabetes, CKD, CHF, cancer, liver disease, 12 Elixhauser categories), nephrotoxic medication exposure, illness severity (SOFA components, vasopressor use), and care context (ICU type, admission year).
+**MIMIC-IV (37 covariates):** sex, age, race (White, Black), log baseline creatinine, a CKD proxy (baseline creatinine above 1.5 mg/dL), hours from ICU admission to the first crystalloid, first care unit (16 indicators), CKD, liver disease, heart failure, sepsis, cancer, diabetes, electrolyte disorder, pretreatment vasopressor use, minimum Glasgow Coma Scale, maximum heart rate, minimum SpO2, pretreatment creatinine slope and number of pretreatment creatinine measurements, and admission year.
 
-**IDEALIST confounders (n=50):** Demographics and comorbidities as above, plus perioperative-specific variables: surgery type, specialty, site, emergent status, pre-operative labs (albumin, lactate, CBC), timing (time to surgery, prior surgery within 7 days), anesthesia context, and 408-variable perioperative Variable_Generation features.
+**IDEALIST (43 numeric and 11 categorical covariates, 148 model columns):** age, BMI (values outside 10 to 100 set to missing), baseline creatinine and eGFR, creatinine summaries for the 7 days and the 8 to 365 days before surgery, 16 comorbidity indicators, nephrotoxic medication exposure (NSAIDs, aminoglycosides, vancomycin, vasopressors or inotropes), admission year and month, time to surgery, days since and indicator of a prior surgery within 7 days, night admission, preoperative albumin, lactate, white cell count, platelets and hemoglobin, sex, race, ethnicity, smoking status, CKD, emergent status, surgery type, site, specialty and payer. Numeric covariates with more than 1% missing values received a missingness indicator after median imputation, and categorical levels with fewer than 200 surgeries were pooled.
 
-PS trimming to [0.05, 0.95] was applied symmetrically in both cohorts, removing 7.5% (MIMIC: 3,117/41,383) and 7.2% (IDEALIST: 17,993/250,532) of eligible cases.
+### 2.4 Estimation
 
-### 2.4 AIPW Estimation
+PS models were logistic regressions with an L2 penalty (C=1.0) on standardized covariates. PS values were trimmed to [0.05, 0.95], and the PS model was refit on the trimmed cohort. This removed 3,063 of 41,383 MIMIC-IV stays (7.4%) and 21,121 of 144,021 IDEALIST surgeries (14.7%).
 
-The primary estimand was the average treatment effect (ATE) risk difference estimated by AIPW:
+The primary estimand was the average treatment effect risk difference in the trimmed population, estimated by AIPW. The outcome model was a logistic regression of AKI on treatment and covariates, used to predict each patient's risk under LR and under NS. The AIPW estimate combined these predictions with inverse-probability-weighted residuals, mu1 + A(Y − mu1)/e minus mu0 + (1 − A)(Y − mu0)/(1 − e), where e is the PS.
 
-- **Propensity score model:** logistic regression as described
-- **Outcome models:** separate logistic regression fit on LR and NS arms
-- **Augmentation:** stabilized IPTW weights combined with outcome model predictions
-- **Bootstrap inference:** percentile bootstrap (200 replicates MIMIC; 50 replicates IDEALIST) with PS refit and re-trim inside each replicate
+Confidence intervals were 95% percentile intervals from 200 bootstrap replicates. In IDEALIST, each replicate resampled patients (with all their surgeries) and reran the full pipeline: PS fit, trimming, refit and AIPW. In MIMIC-IV, where each patient contributes one stay, each replicate resampled stays from the trimmed cohort and refit both models.
 
 ### 2.5 Sensitivity and Subgroup Analyses
-
-The following analyses were pre-specified identically for both cohorts:
 
 | Label | Description |
 |---|---|
 | SA1 | No PS trimming (full eligible cohort) |
-| SA2 | Stricter baseline Cr ≤ 2.0 mg/dL |
+| SA2 | Stricter baseline creatinine (2.0 mg/dL or less) |
 | SA3 | Composite outcome: death or AKI within 7 days |
-| SA4 | IPTW-only estimator (no outcome model) |
-| SA5 | Shorter AKI window (48h in MIMIC; 3-day in IDEALIST) |
-| SA6a | Baseline Cr ≤ 3.0 mg/dL |
-| PS Matching | 1:1 nearest-neighbor matching, caliper = 0.2×SD(logit PS) |
-| Fine-Gray | Subdistribution hazard for AKI with death as competing event |
-| E-value | VanderWeele & Ding 2017[8] |
+| SA4 | IPTW-only estimator (no outcome model), with its own bootstrap |
+| SA5 | Shorter AKI window (48 hours in MIMIC-IV; 3 days in IDEALIST) |
+| SA6a | Baseline creatinine 3.0 mg/dL or less |
+| SA7 | Subgroups by sex |
+| SA8 | Subgroups by ICU type (MIMIC-IV) or surgical service (IDEALIST) |
+| SA9 | Elective versus non-elective surgery (IDEALIST) |
+| SA11, SA12 | Excluding end-stage renal disease; first surgery per patient (IDEALIST) |
+| PS matching | 1:1 nearest-neighbor matching, caliper 0.2 SD of the logit PS |
+| Fine-Gray | Subdistribution hazard for AKI with death as the competing event[13] |
+| E-value | VanderWeele and Ding[8] |
 
-Subgroup analyses were by sex (Male/Female) and care-unit type (MIMIC) or surgery type (IDEALIST).
+Differences between cohorts were tested with a normal approximation, using standard errors derived from each cohort's bootstrap interval.
 
 ---
 
@@ -119,121 +115,134 @@ Subgroup analyses were by sex (Male/Female) and care-unit type (MIMIC) or surger
 
 ### 3.1 Cohort Characteristics
 
-**Table 1** presents unified baseline and outcome characteristics across both cohorts.
+**Table 1** summarizes both cohorts.
 
 | Characteristic | MIMIC-IV (Critical Care) | IDEALIST (Perioperative) |
 |---|---|---|
-| Total eligible | 41,383 | 250,532 |
-| PS-trimmed analytic cohort | 38,266 | 232,539 |
-| LR arm, n (%) | 14,309 (34.6%) | 148,912 (59.0%) |
-| NS arm, n (%) | 27,074 (65.4%) | 101,620 (41.0%) |
-| Unadjusted AKI rate — LR | 22.2% | 11.9% |
-| Unadjusted AKI rate — NS | 22.4% | 15.7% |
-| Adjusted AKI RD (pp) | **−0.13** | **−0.93** |
-| 95% CI | (−1.31, +0.87) | (−0.91, −0.07) |
-| E-value | 1.08 (crosses null) | 1.32 (does not cross null) |
-| Fine-Gray sHR (95% CI) | 1.02 (0.96–1.08) | 0.956 (0.931–0.982) |
-| Covariates balanced \|SMD\|<0.1 | 40/40 | 40/40 |
+| Eligible | 41,383 stays | 144,021 surgeries (104,082 patients) |
+| PS-trimmed analytic cohort | 38,320 | 122,900 |
+| LR first, n (%) | 14,309 (34.6%) | 89,055 (61.8%) |
+| NS first, n (%) | 27,074 (65.4%) | 54,966 (38.2%) |
+| Unadjusted AKI, LR | 26.6% | 9.6% |
+| Unadjusted AKI, NS | 20.1% | 12.1% |
+| PS model AUC | 0.837 | 0.863 |
+| Covariates with \|SMD\| < 0.1 after weighting | 37/37 | 148/148 |
+| Adjusted AKI RD, pp (95% CI) | −0.91 (−1.86, +0.14) | +0.50 (+0.05, +0.88) |
+| E-value (CI limit) | 1.25 (1.00) | 1.26 (1.07) |
+| Fine-Gray sHR (95% CI) | 0.98 (0.93, 1.04) | 1.045 (0.996, 1.096) |
 
-After IPTW, all 40 evaluated covariates achieved |SMD| <0.1 in both cohorts, confirming adequate balance.
+Unadjusted AKI rates differed between arms in opposite directions in the two cohorts, reflecting strong confounding by indication. After weighting, every covariate had an absolute standardized mean difference below 0.1 in both cohorts.
 
 ### 3.2 Primary Results
 
-**MIMIC-IV (Critical Care).** The AIPW-adjusted seven-day AKI risk difference was **−0.13 pp** (95% CI −1.31 to +0.87). The confidence interval is narrow and crosses zero — a precise null. LR and NS were not differentially associated with creatinine-defined AKI in the critical-care setting.
+**MIMIC-IV (critical care).** The AIPW-adjusted seven-day AKI risk was 21.8% with LR and 22.7% with NS, an RD of −0.91 pp (95% CI −1.86 to +0.14). The interval includes zero.
 
-**IDEALIST (Perioperative Surgery).** The AIPW-adjusted seven-day AKI risk difference was **−0.93 pp** (95% CI −0.91 to −0.07). The confidence interval excludes zero — a small but statistically significant and clinically consistent protective effect of LR. AKI risk: LR 14.9%, NS 15.8%.
+**IDEALIST (perioperative surgery).** The adjusted AKI risk was 11.9% with LR and 11.4% with NS, an RD of +0.50 pp (95% CI +0.05 to +0.88), corresponding to a risk ratio of 1.04 (1.00 to 1.08). LR was not associated with lower AKI risk.
 
-**Figure 4** (primary comparison panel) displays these estimates head-to-head with their confidence intervals.
+**Figure 4** shows the two primary estimates side by side.
 
 ### 3.3 Sensitivity Analyses
 
-**Table 2.** Full sensitivity results — both cohorts.
+**Table 2.** Sensitivity analyses, risk difference in pp (95% CI).
 
-| Analysis | MIMIC RD (pp) | MIMIC 95% CI | IDEALIST RD (pp) | IDEALIST 95% CI |
-|---|---|---|---|---|
-| Primary AIPW | −0.13 | (−1.31, +0.87) | **−0.93** | **(−0.91, −0.07)** |
-| SA1: No PS trim | −0.64 | (−1.79, +0.36) | **−1.41** | **(−1.76, −0.26)** |
-| SA2: Cr ≤ 2.0 | +0.81 | (−0.15, +2.00) | −1.00 | (−1.13, +0.04) |
-| SA3: Death-or-AKI | **−3.24** | **(−4.22, −2.28)** | **−1.62** | **(−1.71, −1.04)** |
-| SA4: IPTW-only | +0.09 | (−0.82, +1.19) | **−0.63** | **(−0.91, −0.07)** |
-| SA5: Short window | **+1.08** | **(+0.33, +2.07)** | **−1.15** | **(−0.89, −0.02)** |
-| SA6a: Cr ≤ 3.0 | ~0 | (−1.08, +1.22) | **−0.91** | **(−0.75, −0.26)** |
-| PS Matching | −0.53 | (−1.91, +0.75) | +0.08 | (−0.45, +0.67) |
-| Fine-Gray sHR | 1.02 | (0.96, 1.08) | **0.956** | **(0.931, 0.982)** |
+| Analysis | MIMIC-IV | IDEALIST |
+|---|---|---|
+| Primary AIPW | −0.91 (−1.86, +0.14) | +0.50 (+0.05, +0.88) |
+| SA1: No PS trimming | −1.18 (−2.60, −0.08) | −0.51 (−1.39, +0.26) |
+| SA2: Baseline Cr 2.0 or less | +0.27 (−1.01, +1.35) | +0.56 (+0.07, +1.01) |
+| SA3: Death or AKI | −4.15 (−5.25, −2.94) | +0.04 (−0.47, +0.49) |
+| SA4: IPTW only | −0.64 (−1.72, +0.57) | +0.52 (+0.00, +1.00) |
+| SA5: Shorter AKI window | +0.59 (−0.30, +1.61) | +0.37 (−0.09, +0.75) |
+| SA6a: Baseline Cr 3.0 or less | −0.65 (−1.74, +0.13) | +0.51 (+0.09, +0.96) |
+| PS matching | −1.03 (−2.44, +0.22); 6,491 pairs | +0.37 (−0.31, +1.02); 22,186 pairs |
+| Fine-Gray sHR | 0.98 (0.93, 1.04) | 1.045 (0.996, 1.096) |
+| SA11: ESRD excluded | | +0.54 (+0.08, +1.02) |
+| SA12: First surgery per patient | | +0.93 (+0.34, +1.45) |
 
-**Bold** = statistically significant. The MIMIC primary null was consistent across SA1, SA2, SA4, SA6a, and PS matching. IDEALIST showed consistent protection in SA1, SA3, SA4, SA5, SA6a, and Fine-Gray — with the PS-matching null attributable to the ATT vs ATE estimand shift.
-
-**Figure 5** (cross-cohort forest) displays all shared SAs for both cohorts simultaneously.
+For AKI alone, every MIMIC-IV estimate lay between −1.2 and +0.6 pp and every IDEALIST estimate between −0.5 and +0.9 pp. In MIMIC-IV, the composite of death or AKI was lower with LR (−4.15 pp), driven by the mortality component rather than AKI. In IDEALIST, the composite showed no difference. **Figure 5** shows the shared analyses for both cohorts.
 
 ### 3.4 Subgroup Analyses
 
-**MIMIC — ICU type:**
+**MIMIC-IV, ICU type and sex:**
 
-| Subgroup | n | RD (pp) | 95% CI |
-|---|---|---|---|
-| MICU | 7,577 | **−4.69** | **(−6.87, −2.16)** |
-| MICU/SICU | 6,542 | −0.32 | (−2.43, +1.86) |
-| CVICU | 8,927 | +1.54 | (−0.91, +4.14) |
+| Subgroup | n | RD, pp (95% CI) |
+|---|---|---|
+| MICU | 7,599 | −5.49 (−7.83, −2.85) |
+| MICU/SICU | 6,560 | −1.86 (−3.88, +0.11) |
+| CVICU | 8,927 | +0.92 (−1.21, +3.48) |
+| Female | 16,350 | +0.35 (−1.52, +1.74) |
+| Male | 21,982 | −1.53 (−3.08, −0.16) |
 
-**IDEALIST — Surgery type:**
+**IDEALIST, surgical service, sex and urgency:**
 
-| Subgroup | n | RD (pp) | 95% CI |
-|---|---|---|---|
-| Other | 85,060 | **−1.25** | **(−1.95, −0.81)** |
-| Orthopedic | 37,817 | **+0.69** | **(+0.15, +1.18)** |
-| Neurosurgery | 9,881 | +0.02 | (−0.74, +1.70) |
-| Burn Surgery | 16,645 | **−2.10** | **(−3.09, −0.42)** |
+| Subgroup | n | RD, pp (95% CI) |
+|---|---|---|
+| Other services | 40,649 | +0.03 (−0.60, +1.03) |
+| Orthopedics | 19,289 | +0.58 (−0.27, +1.38) |
+| Neurosurgery | 5,959 | −0.62 (−3.20, +3.41) |
+| Obstetrics and gynecology | 5,149 | −0.07 (−2.86, +5.12) |
+| Burn surgery | 2,270 | −2.64 (−7.32, −0.00) |
+| Female | 55,857 | +1.24 (+0.57, +1.79) |
+| Male | 66,046 | +0.12 (−0.44, +0.63) |
+| Elective | 37,157 | +2.19 (+1.29, +3.01) |
+| Non-elective | 72,914 | −0.19 (−0.67, +0.34) |
 
-The MICU protective signal in MIMIC (−4.69 pp) and the orthopedic NS-favored signal in IDEALIST (+0.69 pp) are the two most notable departures from the respective primary estimates.
+The difference between women and men in IDEALIST was 1.12 pp (0.31 to 1.93), and between elective and non-elective surgery 2.38 pp (1.39 to 3.38). The MICU estimate in MIMIC-IV was the largest departure from the primary result. With more than 20 subgroup estimates across cohorts, these findings are exploratory and require confirmation.
 
 ### 3.5 Unmeasured Confounding
 
-E-value = 1.08 for MIMIC (CI bound 1.00, crosses null — primary null not sensitive). E-value = 1.32 for IDEALIST (does not cross null) — an unmeasured confounder would need a relative risk association of ≥1.32 with both crystalloid choice and AKI risk, beyond all 50 measured covariates, to explain the IDEALIST signal away.
+In MIMIC-IV, the E-value was 1.25 and the confidence limit was 1.00 because the interval includes zero. In IDEALIST, the E-value for the small excess risk with LR was 1.26, with a confidence limit of 1.07: an unmeasured confounder associated with both fluid choice and AKI by a risk ratio of 1.07 could move the interval to include zero.
 
 ### 3.6 External Replication in eICU
 
-Of 132,994 first adult ICU stays, 21,594 met all eligibility criteria (LR 1,906, NS 19,688) across 90 hospitals. The propensity model had an AUC of 0.830, reflecting strong between-hospital variation in fluid choice; PS trimming retained 9,660 stays (LR 1,634, NS 8,026), and all covariates had |SMD| <0.1 after weighting. The primary AIPW risk difference was +2.11 pp (95% CI −1.66 to +5.80; AKI 16.4% LR vs 14.3% NS). Every sensitivity analysis, PS matching (1,185 pairs; 0.00 pp, −2.43 to +2.83), and the sex and medical-surgical ICU subgroups had intervals that crossed zero (**Figure 8**). The Fine-Gray subdistribution hazard ratio was 0.942 (0.799 to 1.112), and the E-value was 1.56 with a confidence limit of 1.00. eICU therefore replicates the MIMIC-IV critical-care null in a multicenter setting, with wider intervals because only 9% of eligible patients received LR first.
+Of 132,994 first adult ICU stays, 21,594 met all eligibility criteria (LR 1,906, NS 19,688) across 90 hospitals. The PS model had an AUC of 0.830, reflecting strong between-hospital variation in fluid choice; PS trimming retained 9,660 stays (LR 1,634, NS 8,026), and all covariates had an absolute SMD below 0.1 after weighting. The primary AIPW risk difference was +2.11 pp (95% CI −1.66 to +5.80; AKI 16.4% LR vs 14.3% NS). Every sensitivity analysis, PS matching (1,185 pairs; 0.00 pp, −2.43 to +2.83), and the sex and medical-surgical ICU subgroups had intervals that crossed zero (**Figure 8**). The Fine-Gray subdistribution hazard ratio was 0.94 (0.80 to 1.11), and the E-value was 1.56 with a confidence limit of 1.00. Intervals were wide because only 9% of eligible patients received LR first.
+
+### 3.7 Comparison Across Cohorts
+
+The difference between the IDEALIST and MIMIC-IV primary estimates was 1.41 pp (approximately 0.32 to 2.50). The differences between IDEALIST and eICU (−1.61 pp, −5.35 to 2.13) and between MIMIC-IV and eICU (−3.02 pp, −6.88 to 0.84) were compatible with no difference. The MIMIC-IV and IDEALIST estimates point in opposite directions, but both are within about 1 pp of zero.
 
 ---
 
 ## 4. Discussion
 
-### 4.1 Main Finding: Setting-Specific Heterogeneity
+### 4.1 Main Finding
 
-The central finding of this study is that the causal effect of initial crystalloid choice on seven-day AKI differs by clinical setting. In critical care (MIMIC-IV, n=38,266), the effect was precisely null (−0.13 pp, E-value crosses null). In perioperative surgery (IDEALIST, n=232,539), there was a small but consistent protective effect of LR (−0.93 pp, E-value 1.32). This contrast was robust across six pre-specified sensitivity analyses in IDEALIST and was not explained by PS matching (which shifts the estimand from ATE to ATT). The critical-care null was reproduced in eICU across 90 hospitals (+2.11 pp, 95% CI −1.66 to +5.80), so it is unlikely to be a feature of a single academic center.
+In three cohorts covering critical care and perioperative surgery, choosing LR rather than NS as the first crystalloid did not produce a clinically meaningful reduction in seven-day AKI. The two large cohorts gave precise estimates: −0.91 pp in MIMIC-IV, with an interval that includes zero, and +0.50 pp in IDEALIST, with an interval that excludes a benefit of LR. The multicenter eICU replication was imprecise but also compatible with no effect.
 
-### 4.2 Mechanistic Explanation
+The small difference in direction between MIMIC-IV and IDEALIST may reflect differences in populations, AKI ascertainment or residual confounding rather than true opposite effects. Neither estimate is large enough to change practice, and the IDEALIST signal could be removed by modest unmeasured confounding (E-value confidence limit 1.07).
 
-Several mechanisms may explain why crystalloid composition matters more in the perioperative than the critical-care context. First, intraoperative fluid administration is concentrated in time — large volumes are delivered rapidly during physiologic stress, potentially amplifying the tubulotoxic effect of hyperchloremia from NS.[3] Second, the perioperative AKI window involves distinct pathophysiology: ischemia-reperfusion from hemodynamic perturbations, neurohormonal activation by anesthesia and surgical trauma, and blood-renal barrier disruption differ from the sustained inflammatory state of critical illness. Third, in critical care, patients are often already receiving mixed crystalloid regimens before enrollment, diluting the effect of the initial-choice assignment.
+### 4.2 Interpretation
 
-### 4.3 Sub-Setting Heterogeneity
+Several factors may explain why the initial choice has little effect. The first crystalloid is usually a small share of the total fluid a patient receives, later fluids are often mixed, and the chloride difference between one initial bag of LR and NS is modest. Trials that showed kidney benefit randomized a policy applied to all fluids given during the stay,[4,9] so their results do not conflict with a near-null effect of the first choice alone.
 
-The MICU protective signal (−4.69 pp) within MIMIC suggests that medical ICU patients — typically admitted for sepsis and pulmonary illness — may respond more like surgical patients physiologically, with acute fluid resuscitation as the primary intervention and no prior crystalloid exposure. The orthopedic NS-favored signal (+0.69 pp) in IDEALIST is unexpected and may reflect tourniquet-related ischemia, controlled blood loss, and distinctive perioperative fluid kinetics in joint replacement that differ from other surgical specialties.
+### 4.3 Subgroups
+
+The MICU estimate in MIMIC-IV (−5.49 pp) and the IDEALIST estimates for elective surgery (+2.19 pp) and women (+1.24 pp) were the largest departures from the overall results. Given the number of subgroups examined and the absence of a prespecified mechanism, we treat them as hypotheses. In MIMIC-IV, the lower composite of death or AKI with LR was driven by mortality and should not be read as a kidney effect.
 
 ### 4.4 Comparison With Randomized Trials
 
-SMART[4] and PLUS[5] randomized on a treatment policy (balanced vs saline-dominant) rather than a first-choice assignment, enrolling patients who had already received some fluids. Our emulation isolates the initial-choice effect. That the SMART finding (balanced better in MICU) aligns with our MICU subgroup lends external validity to the target-trial approach.
+SMART[9] and SALT-ED[4] randomized patients to a balanced or saline policy for all fluids and found modest reductions in major adverse kidney events; PLUS[5] found no mortality difference. Our emulation isolates the first-choice decision and suggests that, on its own, this decision has little effect on AKI.
 
 ### 4.5 Limitations
 
-1. **Residual confounding:** Despite 50 confounders and E-value 1.32, unmeasured variables (intraoperative hemodynamics, blood products, surgeon-level preference) cannot be excluded.
-2. **AKI phenotype:** Outcomes are creatinine-based; urine-output KDIGO criteria are unavailable in all three databases.
-3. **PS matching estimand:** The 1:1 matched null in IDEALIST reflects the ATT — a different population than the ATE target of AIPW — and does not contradict the primary finding.
-4. **Generalizability:** MIMIC reflects a single tertiary center and IDEALIST reflects UF Health. The eICU replication extends the critical-care finding to 90 hospitals, but no multicenter perioperative cohort was available.
-5. **Bootstrap in IDEALIST:** 50 replicates may underestimate CI width; 200-replicate replication is recommended for confirmatory analysis.
-6. **eICU measurement:** Creatinine in eICU is largely limited to the ICU stay, intake/output entries record charting rather than infusion start times, and only 9% of eligible patients received LR first, which widens the replication intervals.
+1. **Residual confounding:** fluid choice is strongly driven by setting, clinician and hospital, and measured covariates may not capture all of this. Intraoperative hemodynamics, blood products, total fluid volume and surgeon preference were not available.
+2. **AKI definition:** outcomes are creatinine-based; urine-output criteria were not available in any cohort.
+3. **Later fluid exposure:** the per-protocol effect of continued LR or NS was not estimated; later switching dilutes the contrast between arms.
+4. **Generalizability:** MIMIC-IV and IDEALIST are each from one health system. The eICU replication extends the critical-care analysis to 90 hospitals, but no multicenter perioperative cohort was available.
+5. **MIMIC-IV bootstrap:** replicates resample the trimmed cohort rather than repeating the trimming, which may slightly understate uncertainty.
+6. **eICU measurement:** creatinine in eICU is largely limited to the ICU stay, intake/output entries record charting rather than infusion start times, and only 9% of eligible patients received LR first.
 
 ---
 
 ## 5. Conclusions
 
-In a multi-cohort target-trial emulation totaling over 280,000 patient-encounters, the effect of initial crystalloid choice on seven-day AKI was setting-specific: null in the critical-care ICU, replicated in a 90-hospital multicenter cohort, and a small but consistent protective effect of LR in perioperative surgery. The perioperative signal was robust across doubly-robust, IPTW, and competing-risks specifications, and not easily attributable to unmeasured confounding. These findings support reconsideration of NS as the default perioperative crystalloid and motivate a prospective randomized trial of initial fluid assignment in the operative setting.
+In a multi-cohort target-trial emulation including more than 160,000 analyzed ICU stays and surgeries, choosing LR rather than NS as the first crystalloid did not meaningfully reduce seven-day AKI in critical care or perioperative surgery. Estimates in the two large cohorts were within about 1 pp of zero, and the multicenter replication was compatible with no effect. Efforts to reduce AKI through fluid choice should focus on the overall fluid strategy rather than the first crystalloid alone.
 
 ---
 
 ## Author Contributions
 
-**Ahmed Soliman:** Conceptualization, methodology, software (all analysis pipelines for both cohorts), formal analysis, data curation, writing (original draft and all revisions), visualization, project administration.  
+**Ahmed Soliman:** Conceptualization, methodology, software (all analysis pipelines), formal analysis, data curation, writing (original draft and revisions), visualization, project administration.  
 **Daling Shi:** Conceptualization, methodology review, writing (review and editing), validation.
 
 ## Data and Code Availability
@@ -256,7 +265,7 @@ None declared.
 2. Hobson CE, Yavas S, Segal MS, et al. Acute kidney injury is associated with increased long-term mortality after cardiothoracic surgery. *Circulation*. 2009;119(18):2444–2453.
 3. Yunos NM, Bellomo R, Hegarty C, Story D, Ho L, Bailey M. Association between a chloride-liberal vs chloride-restrictive intravenous fluid administration strategy and kidney injury in critically ill adults. *JAMA*. 2012;308(15):1566–1572.
 4. Self WH, Semler MW, Wanderer JP, et al. Balanced Crystalloids versus Saline in Noncritically Ill Adults. *N Engl J Med*. 2018;378(9):819–828.
-5. Young PJ, Bellomo R, Bernard GR, et al. Saline versus Plasma-Lyte 148 for ICU Fluid Therapy. *N Engl J Med*. 2023;388(11):971–982.
+5. Finfer S, Micallef S, Hammond N, et al. Balanced Multielectrolyte Solution versus Saline in Critically Ill Adults. *N Engl J Med*. 2022;386(9):815–826.
 6. Hernán MA, Robins JM. Using Big Data to Emulate a Target Trial When a Randomized Trial Is Not Available. *Am J Epidemiol*. 2016;183(8):758–764.
 7. Johnson AEW, Bulgarelli L, Shen L, et al. MIMIC-IV, a freely accessible electronic health record dataset. *Sci Data*. 2023;10(1):1.
 8. VanderWeele TJ, Ding P. Sensitivity Analysis in Observational Research: Introducing the E-Value. *Ann Intern Med*. 2017;167(4):268–274.
@@ -275,44 +284,44 @@ None declared.
 
 **Figure 1A.** MIMIC-IV cohort flow diagram.
 
-![Figure 1A](../../01_mimic/analysis/figures/fig_cohort_flow.png){ width=85% }
+![Figure 1A](../../01_mimic/analysis/results_no_los/figures/fig_cohort_flow.png){ width=85% }
 
 **Figure 1B.** IDEALIST cohort flow diagram.
 
-![Figure 1B](../../02_idealist/analysis/figures/fig_cohort_flow_idealist.png){ width=85% }
+![Figure 1B](../../02_idealist/analysis/results_corrected/figures/fig_cohort_flow_idealist.png){ width=85% }
 
-**Figure 2.** Covariate balance love plots before and after IPTW. (A) MIMIC-IV. (B) IDEALIST. All |SMD| <0.1 after weighting in both cohorts.
+**Figure 2.** Covariate balance before and after IPTW. (A) MIMIC-IV. (B) IDEALIST. All absolute SMDs were below 0.1 after weighting in both cohorts.
 
-![Figure 2A — MIMIC-IV (critical care)](../../01_mimic/analysis/figures/fig_love_plot.png){ width=48% }
-![Figure 2B — IDEALIST (perioperative)](../../02_idealist/analysis/figures/fig_love_plot_idealist.png){ width=48% }
+![Figure 2A — MIMIC-IV (critical care)](../../01_mimic/analysis/results_no_los/figures/fig_love_plot.png){ width=48% }
+![Figure 2B — IDEALIST (perioperative)](../../02_idealist/analysis/results_corrected/figures/fig_love_plot_idealist.png){ width=48% }
 
 **Figure 3.** Propensity score overlap. (A) MIMIC-IV. (B) IDEALIST. Dashed lines mark the trimming bounds (0.05, 0.95).
 
-![Figure 3A — MIMIC-IV (critical care)](../../01_mimic/analysis/figures/fig_ps_overlap.png){ width=48% }
-![Figure 3B — IDEALIST (perioperative)](../../02_idealist/analysis/figures/fig_ps_overlap_idealist.png){ width=48% }
+![Figure 3A — MIMIC-IV (critical care)](../../01_mimic/analysis/results_no_los/figures/fig_ps_overlap.png){ width=48% }
+![Figure 3B — IDEALIST (perioperative)](../../02_idealist/analysis/results_corrected/figures/fig_ps_overlap_idealist.png){ width=48% }
 
-**Figure 4.** Primary AIPW estimates: head-to-head comparison of MIMIC-IV (critical care) vs IDEALIST (perioperative surgery). Points = adjusted risk differences; bars = 95% bootstrap CIs.
+**Figure 4.** Primary AIPW estimates for MIMIC-IV (critical care) and IDEALIST (perioperative surgery). Points are adjusted risk differences; bars are 95% bootstrap CIs.
 
 ![Figure 4 — Primary comparison](../analysis/figures/fig_primary_comparison.png){ width=90% }
 
-**Figure 5.** Cross-cohort forest plot: LR vs NS adjusted risk differences across shared sensitivity analyses. Rows alternate MIMIC-IV (blue) and IDEALIST (green); red = statistically significant. ¹SA5 uses a 48-hour window in MIMIC-IV and a 3-day window in IDEALIST.
+**Figure 5.** LR versus NS adjusted risk differences across shared sensitivity analyses in MIMIC-IV and IDEALIST. Red marks intervals that exclude zero. SA5 uses a 48-hour window in MIMIC-IV and a 3-day window in IDEALIST.
 
 ![Figure 5 — Cross-cohort forest](../analysis/figures/fig_cross_cohort_forest.png){ width=100% }
 
 **Figure 6.** Subgroup forest plots. (A) MIMIC-IV by ICU type and sex. (B) IDEALIST by surgical service and sex.
 
-![Figure 6A — MIMIC-IV (critical care)](../../01_mimic/analysis/figures/fig_subgroup_forest.png){ width=48% }
-![Figure 6B — IDEALIST (perioperative)](../../02_idealist/analysis/figures/fig_subgroup_forest_idealist.png){ width=48% }
+![Figure 6A — MIMIC-IV (critical care)](../../01_mimic/analysis/results_no_los/figures/fig_subgroup_forest.png){ width=48% }
+![Figure 6B — IDEALIST (perioperative)](../../02_idealist/analysis/results_corrected/figures/fig_subgroup_forest_idealist.png){ width=48% }
 
 **Figure 7.** Competing-risks cumulative incidence functions. (A) MIMIC-IV. (B) IDEALIST.
 
-![Figure 7A — MIMIC-IV (critical care)](../../01_mimic/analysis/figures/fig_cif_competing.png){ width=48% }
-![Figure 7B — IDEALIST (perioperative)](../../02_idealist/analysis/figures/fig_cif_idealist.png){ width=48% }
+![Figure 7A — MIMIC-IV (critical care)](../../01_mimic/analysis/results_no_los/figures/fig_cif_competing.png){ width=48% }
+![Figure 7B — IDEALIST (perioperative)](../../02_idealist/analysis/results_corrected/figures/fig_cif_idealist.png){ width=48% }
 
-**Figure 8.** eICU multicenter replication: AIPW risk differences for the primary analysis, sensitivity analyses, PS matching, and subgroups. Intervals are from a 200-replicate hospital-cluster bootstrap.
+**Figure 8.** eICU multicenter replication: AIPW risk differences for the primary analysis, sensitivity analyses, PS matching and subgroups. Intervals are from a 200-replicate hospital-cluster bootstrap.
 
-![Figure 8 — eICU replication](../../04_eicu/analysis/fig_eicu_forest.png){ width=100% }
+![Figure 8 — eICU replication](../../04_eicu/analysis/figures/fig_eicu_forest.png){ width=100% }
 
-**Table 1.** Unified cross-cohort comparison of key characteristics and primary results.
+**Table 1.** Cross-cohort comparison of key characteristics and primary results.
 
 ![Table 1](../analysis/figures/fig_unified_table1.png){ width=95% }

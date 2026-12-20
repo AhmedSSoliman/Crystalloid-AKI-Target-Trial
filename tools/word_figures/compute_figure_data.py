@@ -21,7 +21,7 @@ IDL_DIR = os.path.join(ROOT, "02_idealist", "analysis", "results_corrected")
 MIMIC_PARQUET = os.path.join(ROOT, "parquet", "cohort_enriched.parquet")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figure_data.json")
 
-sys.path.insert(0, MIMIC_DIR)
+sys.path.insert(0, os.path.join(ROOT, "01_mimic", "analysis"))
 import make_figures as mf  # noqa: E402
 import extended_analyses as ea  # noqa: E402
 import ps_matching as psm  # noqa: E402
@@ -82,7 +82,7 @@ def mimic():
     cu = pd.get_dummies(cohort["first_careunit"], prefix="cu", drop_first=True).astype(int)
     cohort = pd.concat([cohort.reset_index(drop=True), cu.reset_index(drop=True)], axis=1)
     cov = (["female", "anchor_age", "race_white", "race_black", "log_baseline_cr", "ckd_proxy",
-            "hours_from_icu_admit", "los_hours"] + list(cu.columns)
+            "hours_from_icu_admit"] + list(cu.columns)
            + [c for c in enriched if c in cohort.columns])
 
     X, A = cohort[cov].values, cohort["treat"].values
@@ -130,6 +130,8 @@ def mimic():
     match_after = {"lr": hist_density(ps_mt[m_lr]), "ns": hist_density(ps_mt[m_ns]),
                    "n": int(2 * len(m_lr)), "n_lr": int(len(m_lr)), "n_ns": int(len(m_ns))}
 
+    _rs = pd.read_csv(os.path.join(MIMIC_DIR, "results_summary.csv")).set_index("analysis")
+    _n_prim = int(_rs.loc["Primary AIPW (PS-trimmed)", "n"])
     n_all = len(df)
     flow = {
         "n_all": n_all, "n_lr_raw": int(df.fluid_type.eq("LR").sum()),
@@ -137,7 +139,7 @@ def mimic():
         "n_no_cr": n_all - len(eligible), "n_eligible": len(eligible),
         "n_prev_aki": len(eligible) - int((eligible.baseline_creatinine <= 4.0).sum()),
         "n_primary": len(cohort), "n_lr": int(A.sum()), "n_ns": int((1 - A).sum()),
-        "n_analytic": 38266, "n_trimmed": len(cohort) - 38266,
+        "n_analytic": _n_prim, "n_trimmed": len(cohort) - _n_prim,
     }
 
     # Table 1 (same rows as make_figures.fig_table1)
@@ -173,7 +175,7 @@ def mimic():
            {"label": "Heart rate maximum, median [IQR]", "lr": miqr(lr, "hr_max_pre"), "ns": miqr(ns, "hr_max_pre"), "smd": smd("hr_max_pre")}]
     t1 += [{"section": "Timing"},
            {"label": "Hours to first fluid, median [IQR]", "lr": miqr(lr, "hours_from_icu_admit"), "ns": miqr(ns, "hours_from_icu_admit"), "smd": smd("hours_from_icu_admit")},
-           {"label": "ICU LOS at admission, h, median [IQR]", "lr": miqr(lr, "los_hours"), "ns": miqr(ns, "los_hours"), "smd": smd("los_hours")}]
+           {"label": "ICU length of stay, h, median [IQR] (post-treatment; not adjusted)", "lr": miqr(lr, "los_hours"), "ns": miqr(ns, "los_hours"), "smd": smd("los_hours")}]
     t1 += [{"section": "Outcome (crude)"},
            {"label": "7-day AKI, % (n)", "lr": pct(lr, "aki_flag"), "ns": pct(ns, "aki_flag"), "smd": smd("aki_flag")}]
 
