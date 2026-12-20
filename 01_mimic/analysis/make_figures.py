@@ -57,7 +57,9 @@ SEED = 42
 np.random.seed(SEED)
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-FIG_DIR    = os.path.join(SCRIPT_DIR, "figures")
+# Reads results from and writes figures to $MIMIC_OUT (default: results_no_los/).
+OUT_DIR = os.environ.get("MIMIC_OUT", os.path.join(SCRIPT_DIR, "results_no_los"))
+FIG_DIR    = os.path.join(OUT_DIR, "figures")
 os.makedirs(FIG_DIR, exist_ok=True)
 
 def save(name):
@@ -79,7 +81,7 @@ VAR_LABELS = {
     "ckd":                  "CKD (ICD-coded)",
     # Timing
     "hours_from_icu_admit": "Hours to first fluid",
-    "los_hours":            "ICU LOS at admission (h)",
+    "los_hours":            "ICU length of stay (h, post-treatment; not adjusted)",
     # Comorbidities
     "liver_disease":        "Liver disease",
     "heart_failure":        "Heart failure",
@@ -533,7 +535,7 @@ def fig_aipw_forest(res_csv):
 
     # Short labels
     short = {
-        "Primary AIPW (PS-trimmed)":        "Primary AIPW\n(PS-trimmed, enriched covariates)",
+        "Primary AIPW (PS-trimmed)":        "Primary AIPW\n(PS-trimmed)",
         "SA1: No PS trimming":               "SA1  No PS trimming",
         "SA2: Stricter baseline Cr≤2.0":     "SA2  Stricter baseline Cr ≤ 2.0 mg/dL",
         "SA3: Composite death-or-AKI":       "SA3  Composite: death OR AKI",
@@ -613,7 +615,7 @@ def fig_aipw_forest(res_csv):
                     color=col, fontweight="bold" if sig else "normal")
     ax_tbl.set_title("n / Risk (%) / RD pp (95% CI)", fontsize=10, loc="center", pad=4)
 
-    fig.suptitle("Figure 5. AIPW Risk Differences: Primary and Sensitivity Analyses (enriched covariates)",
+    fig.suptitle("Figure 5. AIPW Risk Differences: Primary and Sensitivity Analyses",
                  fontsize=12, fontweight="bold", x=0.02, ha="left", y=1.02)
     save("fig_aipw_results.png")
 
@@ -671,7 +673,7 @@ def fig_subgroup_forest(res_csv):
     # Reference line = primary result
     ax_frst.axvline(0, color="#37474F", lw=1.5, ls="--")
     # Primary AIPW estimate
-    primary_rd = -0.00134
+    primary_rd = float(pd.read_csv(os.path.join(OUT_DIR, "results_summary.csv")).set_index("analysis").loc["Primary AIPW (PS-trimmed)", "rd"])
     ax_frst.axvline(primary_rd, color="#1565C0", lw=1.0, ls=":", alpha=0.6,
                     label=f"Primary AIPW ({primary_rd*100:+.2f} pp)")
 
@@ -1143,7 +1145,7 @@ def main(parquet_path):
     cohort = pd.concat([cohort.reset_index(drop=True), cu_dummies.reset_index(drop=True)], axis=1)
 
     BASE_COVS = (["female","anchor_age","race_white","race_black",
-                  "log_baseline_cr","ckd_proxy","hours_from_icu_admit","los_hours"]
+                  "log_baseline_cr","ckd_proxy","hours_from_icu_admit"]
                  + list(cu_dummies.columns))
     extra_cov = [c for c in ENRICHED_COLS if c in cohort.columns]
     cov_cols  = BASE_COVS + extra_cov
@@ -1167,7 +1169,7 @@ def main(parquet_path):
                               cov_df_t.loc[treat_s==0,c].dropna().values) for c in cov_cols}
     smd_after  = {c: weighted_smd_fn(c, treat_s, cov_df_t, iptw_t) for c in cov_cols}
 
-    res_csv = os.path.join(SCRIPT_DIR, "results_summary.csv")
+    res_csv = os.path.join(OUT_DIR, "results_summary.csv")
 
     print()
     fig_cohort_flow(df)

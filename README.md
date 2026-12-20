@@ -162,7 +162,7 @@ SA1: No PS trimming · SA2: Stricter Cr ≤ 2.0 · SA3: Composite death-or-AKI �
 
 ### MIMIC-IV Figures (01_mimic)
 
-*Being regenerated without `los_hours` (job 55881367). Earlier figures are in `01_mimic/analysis/archive_superseded_with_los/`.*
+*Regenerated without `los_hours` (2026-12-18). Earlier figures are in `01_mimic/analysis/archive_superseded_with_los/`.*
 
 **Panel 1 — Study Design & Cohort Flow**
 

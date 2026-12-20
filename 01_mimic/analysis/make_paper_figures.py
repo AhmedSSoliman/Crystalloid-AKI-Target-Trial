@@ -29,7 +29,9 @@ import matplotlib.pyplot as plt
 import matplotlib.image as mpimg
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-FIG_DIR    = os.path.join(SCRIPT_DIR, "figures")
+# Reads results from and writes figures to $MIMIC_OUT (default: results_no_los/).
+OUT_DIR = os.environ.get("MIMIC_OUT", os.path.join(SCRIPT_DIR, "results_no_los"))
+FIG_DIR    = os.path.join(OUT_DIR, "figures")
 STANDALONE = os.path.join(FIG_DIR, "standalone")
 PANELS     = os.path.join(FIG_DIR, "panels")
 os.makedirs(STANDALONE, exist_ok=True)
@@ -164,8 +166,8 @@ def build_panels():
 
 def summarize():
     """Print the key numbers so figure captions stay consistent with results."""
-    rs = os.path.join(SCRIPT_DIR, "results_summary.csv")
-    ev = os.path.join(SCRIPT_DIR, "evalue_summary.csv")
+    rs = os.path.join(OUT_DIR, "results_summary.csv")
+    ev = os.path.join(OUT_DIR, "evalue_summary.csv")
     print("\nValue check (for captions):")
     if os.path.exists(rs):
         df = pd.read_csv(rs)
