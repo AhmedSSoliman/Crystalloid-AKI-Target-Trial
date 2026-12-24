@@ -22,7 +22,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 FIG_DIR    = os.path.join(SCRIPT_DIR, "figures")
 os.makedirs(FIG_DIR, exist_ok=True)
 
-MIMIC_CSV    = "/blue/prismap-ai-core/Ahmed/DigitalTwins/MDT/CausalAI/01_mimic/analysis/results_no_los/results_summary.csv"
+MIMIC_CSV    = "/blue/prismap-ai-core/Ahmed/DigitalTwins/MDT/CausalAI/01_mimic/analysis/results_pre_t0/results_summary.csv"
 IDEALIST_CSV = "/blue/prismap-ai-core/Ahmed/DigitalTwins/MDT/CausalAI/02_idealist/analysis/results_corrected/results_summary_idealist.csv"
 
 LR_COL  = "#1565C0"
@@ -147,7 +147,7 @@ def fig_primary_comparison():
     ax.scatter(mp.rd*100, 1, color=MIM_COL, s=100, zorder=5)
     ax.text(mp.rd_upper*100 + 0.1, 1,
             f"MIMIC-IV  RD {mp.rd*100:+.2f} pp  (95% CI {mp.rd_lower*100:+.2f}, {mp.rd_upper*100:+.2f})\n"
-            f"n={int(mp.n):,}  LR {mp.risk_lr*100:.1f}%  NS {mp.risk_ns*100:.1f}%  E-value 1.25",
+            f"n={int(mp.n):,}  LR {mp.risk_lr*100:.1f}%  NS {mp.risk_ns*100:.1f}%  E-value 1.35",
             va="center", fontsize=10, color=MIM_COL)
 
     # IDEALIST
@@ -185,12 +185,12 @@ def fig_unified_table1():
             "PS AUC", "Covariates balanced |SMD|<0.1",
         ],
         "MIMIC-IV (Critical Care)": [
-            "41,383", "38,320",
+            "41,383", "38,342",
             "14,309 (34.6%)", "27,074 (65.4%)",
-            "26.6%", "20.1%",
-            "-0.91", "(-1.86, +0.14)",
-            "1.25 (CI limit 1.00)", "0.98 (0.93-1.04)",
-            "0.837", "37/37",
+            "26.5%", "20.1%",
+            "-1.57", "(-2.71, -0.66)",
+            "1.35 (CI limit 1.20)", "0.97 (0.91-1.03)",
+            "0.835", "38/38",
         ],
         "IDEALIST (Perioperative)": [
             "144,021 surgeries", "122,900",

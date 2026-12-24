@@ -58,7 +58,7 @@ NS_COL = "#E65100"
 
 ENRICHED_COLS = [
     "ckd", "liver_disease", "heart_failure", "sepsis", "cancer",
-    "diabetes", "electrolyte_disorder", "vasopressor_pre",
+    "diabetes", "electrolyte_disorder", "has_prior_admission", "vasopressor_pre",
     "gcs_min_pre", "hr_max_pre", "map_min_pre",
 ]
 
@@ -392,7 +392,7 @@ def plot_cif(fg):
            f"n={fg['n']:,}  AKI={fg['n_aki']:,}  death-only={fg['n_death_only']:,}")
     fig.text(0.5, -0.04, txt, ha="center", fontsize=9, color="#37474F")
 
-    fig.suptitle("Figure 9b. Competing-Risks Cumulative Incidence by Fluid Group",
+    fig.suptitle("Figure 9b. Unadjusted Competing-Risks Cumulative Incidence by Fluid Group",
                  fontsize=13, fontweight="bold", x=0.02, ha="left", y=1.02)
     savefig("fig_cif_competing.png")
 

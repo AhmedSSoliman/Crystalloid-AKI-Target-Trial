@@ -10,7 +10,7 @@ New columns added:
   cancer           - cancer flag
   diabetes         - diabetes flag
   electrolyte_disorder - electrolyte disorder flag
-  gcs_min_pre      - min GCS in 24h before t0 (severity proxy)
+  gcs_min_pre      - min GCS eye-opening score (1-4) in 24h before t0 (not total GCS)
   hr_max_pre       - max heart rate in 24h before t0
   map_min_pre      - min MAP in 24h before t0
   spo2_min_pre     - min SpO2 in 24h before t0
@@ -73,7 +73,7 @@ COMORBIDITY_ICD = {
 
 # ── vital/lab itemids ─────────────────────────────────────────────────────────
 CREAT_ITEMID   = 50912
-GCS_ITEMID     = 220739
+GCS_ITEMID     = 220739  # GCS - Eye Opening only
 HR_ITEMID      = 220045
 MAP_ITEMID     = 220052
 SPO2_ITEMID    = 220277

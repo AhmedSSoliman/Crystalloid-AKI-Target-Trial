@@ -201,7 +201,7 @@ def main(parquet_path, n_boot=200):
     # Enriched covariates — present when cohort_enriched.parquet is used
     ENRICHED_COLS = [
         "ckd", "liver_disease", "heart_failure", "sepsis", "cancer",
-        "diabetes", "electrolyte_disorder", "vasopressor_pre",
+        "diabetes", "electrolyte_disorder", "has_prior_admission", "vasopressor_pre",
         "gcs_min_pre", "hr_max_pre", "spo2_min_pre", "cr_slope_pre",
         "n_cr_pre", "year",
     ]
@@ -346,7 +346,7 @@ def main(parquet_path, n_boot=200):
     cu2 = pd.get_dummies(df_sa2["first_careunit"], prefix="cu", drop_first=True).astype(int)
     df_sa2 = pd.concat([df_sa2.reset_index(drop=True), cu2.reset_index(drop=True)], axis=1)
     cov2 = ["female", "anchor_age", "race_white", "race_black",
-            "log_baseline_cr", "ckd_proxy", "hours_from_icu_admit"] + list(cu2.columns)
+            "log_baseline_cr", "ckd_proxy", "hours_from_icu_admit"] + list(cu2.columns) + extra_cov
     X2 = df_sa2[cov2].values; A2 = df_sa2["treat"].values; Y2 = df_sa2["aki_flag"].values
     ps2, _, _ = fit_ps(X2, A2)
     keep2 = (ps2 >= 0.05) & (ps2 <= 0.95)
@@ -368,7 +368,8 @@ def main(parquet_path, n_boot=200):
     # SA3 — composite outcome (death-or-AKI)
     print("  SA3: Composite death-or-AKI ...")
     ct2 = cohort[keep].copy()
-    ct2["composite"] = ((ct2["hospital_expire_flag"] == 1) | (ct2["aki_flag"] == 1)).astype(int)
+    days_to_death = (pd.to_datetime(ct2["deathtime"]) - pd.to_datetime(ct2["fluid_starttime"])).dt.total_seconds() / 86400
+    ct2["composite"] = (days_to_death.between(0, 7) | (ct2["aki_flag"] == 1)).astype(int)
     Ycomp = ct2["composite"].values
     rd_sa3, r1_sa3, r0_sa3 = aipw_estimate(Ycomp, At, ps_t_new, Xt)
 

@@ -24,7 +24,7 @@ Acute kidney injury (AKI) is a common and serious complication of surgery.[1] In
 
 Pragmatic trials have compared balanced crystalloid policies with saline. SALT-ED reported fewer major adverse kidney events with balanced solutions in non-critically ill adults,[2] SMART reported a similar finding in critically ill adults,[6] and PLUS found no difference in 90-day mortality.[3] Because these trials randomized a policy that applied to all fluids, the effect of the first intraoperative fluid on its own has not been measured.
 
-This study aims to evaluate whether choosing Lactated Ringer's (LR) or normal saline (NS) as the first intraoperative crystalloid affects seven-day AKI. We emulated the corresponding target trial in a large surgical cohort of 144,021 surgeries, estimated the effect with doubly robust AIPW using 54 preoperative covariates and a bootstrap that resamples patients and repeats PS fitting, trimming and estimation in every replicate, and ran prespecified sensitivity, subgroup, PS-matching, Fine-Gray and E-value analyses.
+This study aims to evaluate whether choosing Lactated Ringer's (LR) or normal saline (NS) as the first intraoperative crystalloid affects seven-day AKI. We emulated the corresponding target trial in a surgical cohort of 144,021 surgeries and estimated the effect with doubly robust AIPW using 54 preoperative covariates. The bootstrap resamples patients and repeats PS fitting, trimming and estimation in every replicate. Sensitivity, subgroup, PS-matching, Fine-Gray and E-value analyses accompany the primary estimate.
 
 # METHODS
 
@@ -42,17 +42,17 @@ Time zero was surgery start. Exposure was the identity of the first qualifying c
 
 ## Covariates
 
-The PS and outcome models used 43 numeric and 11 categorical preoperative covariates, which became 148 model columns after encoding. They comprised age; BMI (values outside 10 to 100 set to missing); baseline creatinine and eGFR; minimum, maximum, mean and count of creatinine in the 7 days before surgery and minimum and maximum in the 8 to 365 days before; 16 comorbidity indicators (diabetes, liver disease, heart failure, cancer, chronic pulmonary disease, cerebrovascular disease, myocardial infarction, peripheral vascular disease, hypertension, hypothyroidism, depression, anemia, obesity, weight loss, coagulopathy, alcohol or drug use); nephrotoxic exposures (any nephrotoxin, NSAIDs, aminoglycosides, vancomycin, vasopressors or inotropes); admission year; time from admission to surgery; days since and an indicator of a prior surgery within 7 days; night admission; preoperative albumin, lactate, white cell count, platelets and hemoglobin; and sex, race, ethnicity, smoking status, CKD, emergent status, surgery type, site, specialty, payer and admission month. Numeric covariates with more than 1% missing values received a missingness indicator after median imputation, and categorical levels with fewer than 200 surgeries were pooled.
+The PS and outcome models used 43 numeric and 11 categorical preoperative covariates, which became 148 model columns after encoding. These were age; BMI (values outside 10 to 100 set to missing); baseline creatinine and eGFR; minimum, maximum, mean and count of creatinine in the 7 days before surgery and minimum and maximum in the 8 to 365 days before; 16 comorbidity indicators (diabetes, liver disease, heart failure, cancer, chronic pulmonary disease, cerebrovascular disease, myocardial infarction, peripheral vascular disease, hypertension, hypothyroidism, depression, anemia, obesity, weight loss, coagulopathy, alcohol or drug use); nephrotoxic exposures (any nephrotoxin, NSAIDs, aminoglycosides, vancomycin, vasopressors or inotropes); admission year; time from admission to surgery; days since and an indicator of a prior surgery within 7 days; night admission; preoperative albumin, lactate, white cell count, platelets and hemoglobin; and sex, race, ethnicity, smoking status, CKD, emergent status, surgery type, site, specialty, payer and admission month. Numeric covariates with more than 1% missing values received a missingness indicator after median imputation, and categorical levels with fewer than 200 surgeries were pooled.
 
 ## Estimation
 
-The PS model was a logistic regression with an L2 penalty (C=1.0) fitted on standardized covariates. PS values were trimmed to [0.05, 0.95] and the model was refit on the trimmed cohort. The primary estimand was the average treatment effect, expressed as a risk difference in the trimmed population and estimated by AIPW with a logistic outcome model containing treatment and all covariates. The AIPW estimate is the mean of mu1 + A(Y − mu1)/e minus the mean of mu0 + (1 − A)(Y − mu0)/(1 − e), where e is the PS and mu1 and mu0 are the predicted risks under LR and NS.
+The PS model was a logistic regression with an L2 penalty (C=1.0) fitted on standardized covariates. PS values were trimmed to [0.05, 0.95] and the model was refit on the trimmed cohort. The primary estimand was the average treatment effect, expressed as a risk difference in the trimmed population and estimated by AIPW with a logistic outcome model containing treatment and all covariates. The AIPW estimate is the mean of mu1 + A(Y − mu1)/e minus the mean of mu0 + (1 − A)(Y − mu0)/(1 − e). Here e is the PS, and mu1 and mu0 are the predicted risks under LR and NS.
 
 Confidence intervals were 95% percentile intervals from 200 bootstrap replicates. Each replicate resampled patients together with all of their surgeries and repeated PS fitting, trimming, refitting and AIPW estimation.
 
 ## Sensitivity and subgroup analyses
 
-The prespecified sensitivity and subgroup analyses are listed below.
+The sensitivity and subgroup analyses are listed below. All were prespecified except SA11 and SA12, which were added when the analysis pipeline was corrected.
 
 | Label | Description |
 |---|---|
@@ -67,8 +67,8 @@ The prespecified sensitivity and subgroup analyses are listed below.
 | SA9 | Elective versus non-elective surgery |
 | SA11 | Excluding end-stage renal disease |
 | SA12 | First surgery per patient |
-| PS matching | 1:1 nearest-neighbor matching, caliper 0.2 SD of the logit PS, patient-cluster bootstrap |
-| Fine-Gray | Subdistribution hazard for AKI with death within 7 days as the competing event, clustered by patient[10] |
+| PS matching | 1:1 nearest-neighbor matching, caliper 0.2 SD of the logit PS, patient-cluster bootstrap (1,000 replicates) |
+| Fine-Gray | Subdistribution hazard for AKI with death within 7 days as the competing event, clustered by patient; AKI dates were not available, so all AKI was placed at one nominal time (day 3.5)[10] |
 | E-value | VanderWeele and Ding[5] |
 
 # RESULTS
@@ -109,7 +109,7 @@ The sensitivity analyses are summarized below and in Figure 3.
 | SA11: ESRD excluded | 119,391 | +0.54 | (+0.08, +1.02) |
 | SA12: First surgery per patient | 84,652 | +0.93 | (+0.34, +1.45) |
 
-In the trimmed population the estimates lay between +0.04 and +0.93 pp. The untrimmed analysis gave −0.51 pp with an interval that includes zero; it retains surgeries with extreme PS values, where the weights are unstable. No analysis showed a meaningful reduction in AKI with LR.
+In the trimmed population the estimates lay between +0.04 and +0.93 pp. The untrimmed analysis, which retains surgeries with extreme PS values where the weights are unstable, gave −0.51 pp with an interval that includes zero. No analysis showed a meaningful reduction in AKI with LR.
 
 **Figure 3.** AIPW risk differences across the primary and sensitivity analyses. Points are estimates and bars are 95% bootstrap CIs. AIPW, augmented inverse-probability weighting.
 
@@ -131,7 +131,7 @@ Subgroup estimates are shown below and in Figure 4.
 | Obstetrics and gynecology | 5,149 | −0.07 | (−2.86, +5.12) |
 | Burn surgery | 2,270 | −2.64 | (−7.32, −0.00) |
 
-Women and men differed by 1.12 pp (0.31 to 1.93), and elective and non-elective surgery differed by 2.38 pp (1.39 to 3.38). The burn surgery interval only just excluded zero and rests on 2,270 surgeries. Many subgroups were examined, so these findings are exploratory.
+Women and men differed by 1.12 pp (0.31 to 1.93), and elective and non-elective surgery differed by 2.38 pp (1.39 to 3.38). The burn surgery interval only just excluded zero and rests on 2,270 surgeries. Because many subgroups were examined, all of these findings are exploratory.
 
 **Figure 4.** Subgroup forest plot of LR versus NS risk differences by sex and surgical service.
 
@@ -145,7 +145,7 @@ One-to-one nearest-neighbor matching produced 22,186 matched pairs. The matched 
 
 With death within 7 days as the competing event, the Fine-Gray subdistribution hazard ratio for AKI was 1.045 (95% CI 0.996 to 1.096) (Figure 5).
 
-**Figure 5.** Competing-risks cumulative incidence functions for AKI (primary event) and death without AKI (competing event) by fluid assignment.
+**Figure 5.** Unadjusted cumulative incidence of AKI (primary event) and death without AKI (competing event) by fluid assignment in the trimmed cohort. Event dates were not available, so all events are drawn at day 3.5; only the final heights are informative.
 
 ![Figure 5](../analysis/results_corrected/figures/fig_cif_idealist.png){ width=90% }
 
@@ -161,15 +161,15 @@ The E-value for the observed risk ratio was 1.26, with a confidence limit of 1.0
 
 Choosing LR over NS as the first intraoperative crystalloid was not associated with lower seven-day postoperative AKI risk. The primary estimate showed a small excess risk with LR of +0.50 pp, and the sensitivity analyses ranged from −0.51 to +0.93 pp. The composite of death or AKI, PS matching and the Fine-Gray analysis were each compatible with no effect.
 
-A parallel target-trial emulation in MIMIC-IV critical-care data (38,320 stays after trimming) gave an adjusted risk difference of −0.91 pp (95% CI −1.86 to +0.14), and a multicenter replication in eICU gave +2.11 pp (−1.66 to +5.80). In none of the three cohorts did LR as the first crystalloid show a clinically meaningful AKI benefit.
+A parallel target-trial emulation in MIMIC-IV critical-care data (38,342 stays after trimming) gave an adjusted risk difference of −1.57 pp (95% CI −2.71 to −0.66). That estimate depended on how comorbidities were measured and was close to zero after PS matching. A multicenter replication in eICU gave +2.11 pp (−1.66 to +5.80). The three cohorts therefore provide no consistent evidence that LR as the first crystalloid lowers AKI risk.
 
 The first intraoperative crystalloid is usually followed by further fluids, often of mixed type, and its chloride load alone is modest. The trials that found kidney benefit randomized a policy for all fluids,[2,6] so a near-null effect of the first choice does not conflict with them. The small excess risk with LR may reflect residual confounding by factors such as procedure complexity or anesthetic practice, which can influence both fluid choice and AKI risk.
 
-The higher AKI risk with LR in elective surgery and in women were the largest subgroup departures. Neither was prespecified as a primary hypothesis, and both arose among more than ten subgroup comparisons, so they should be examined in other cohorts before any interpretation.
+The higher AKI risks with LR in elective surgery and in women were the subgroup results with intervals furthest from zero. Neither was prespecified as a primary hypothesis. Both arose among nine subgroup estimates and should be examined in other cohorts before any interpretation.
 
 Future studies should estimate the effect of continued LR or NS beyond the first fluid and should test these subgroup findings in surgical cohorts from other centers, ideally with intraoperative hemodynamic and total fluid data.
 
-This study has limitations. Intraoperative hemodynamics, blood product use, total fluid volume and surgeon or anesthesiologist preference were not available, and the E-value confidence limit of 1.07 shows that the primary estimate is sensitive to modest confounding. Only 148,129 of 458,482 cases with an intraoperative LR or NS had a linked 7-day AKI outcome, which may limit generalizability to the full surgical population. The outcome is based on creatinine alone because urine-output criteria are not available in IDEALIST. The effect of continued LR or NS beyond the first fluid was not estimated. The findings apply to UF Health surgical practice and may not generalize to other centers.
+Several limitations apply. Intraoperative hemodynamics, blood product use, total fluid volume and surgeon or anesthesiologist preference were not available, and the E-value confidence limit of 1.07 shows that the primary estimate is sensitive to modest confounding. Only 148,129 of 458,482 cases with an intraoperative LR or NS had a linked 7-day AKI outcome, which may limit generalizability to the full surgical population. The outcome is based on creatinine alone because urine-output criteria are not available in IDEALIST. AKI dates were not available, so the Fine-Gray model places all AKI at one nominal time and cannot describe when AKI occurred. The effect of continued LR or NS beyond the first fluid was not estimated. The findings apply to UF Health surgical practice and may not generalize to other centers.
 
 # CONCLUSION
 

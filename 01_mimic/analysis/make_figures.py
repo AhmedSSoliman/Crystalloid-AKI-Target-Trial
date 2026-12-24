@@ -3,7 +3,7 @@ Publication-quality figures for LR vs NS → 7-day AKI causal analysis.
 Replaces all auto-generated figures with consistent, journal-ready versions.
 
 Run:
-    python3 make_figures.py --parquet ../../parquet/cohort_enriched.parquet
+    python3 make_figures.py --parquet ../../parquet/cohort_pre_t0.parquet
 """
 
 import argparse, os, shutil, tempfile, warnings
@@ -57,8 +57,8 @@ SEED = 42
 np.random.seed(SEED)
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-# Reads results from and writes figures to $MIMIC_OUT (default: results_no_los/).
-OUT_DIR = os.environ.get("MIMIC_OUT", os.path.join(SCRIPT_DIR, "results_no_los"))
+# Reads results from and writes figures to $MIMIC_OUT (default: results_pre_t0/).
+OUT_DIR = os.environ.get("MIMIC_OUT", os.path.join(SCRIPT_DIR, "results_pre_t0"))
 FIG_DIR    = os.path.join(OUT_DIR, "figures")
 os.makedirs(FIG_DIR, exist_ok=True)
 
@@ -78,27 +78,29 @@ VAR_LABELS = {
     # Kidney
     "log_baseline_cr":      "Log baseline creatinine",
     "ckd_proxy":            "CKD proxy (Cr >1.5)",
-    "ckd":                  "CKD (ICD-coded)",
+    "ckd":                  "CKD (prior admission)",
     # Timing
     "hours_from_icu_admit": "Hours to first fluid",
     "los_hours":            "ICU length of stay (h, post-treatment; not adjusted)",
     # Comorbidities
-    "liver_disease":        "Liver disease",
-    "heart_failure":        "Heart failure",
-    "sepsis":               "Sepsis",
-    "cancer":               "Cancer",
-    "diabetes":             "Diabetes",
-    "electrolyte_disorder": "Electrolyte disorder",
+    "has_prior_admission":  "Prior admission on record",
+    "liver_disease":        "Liver disease (prior)",
+    "heart_failure":        "Heart failure (prior)",
+    "sepsis":               "Sepsis (prior)",
+    "cancer":               "Cancer (prior)",
+    "diabetes":             "Diabetes (prior)",
+    "electrolyte_disorder": "Electrolyte disorder (prior)",
     # Severity / vitals
     "vasopressor_pre":      "Vasopressor use pre-t₀",
-    "gcs_min_pre":          "GCS min (24h pre-t₀)",
+    "gcs_min_pre":          "GCS total min (24h pre-t₀)",
+    "map_min_pre":          "Arterial MAP min (24h pre-t₀)",
     "hr_max_pre":           "HR max (24h pre-t₀)",
     "spo2_min_pre":         "SpO₂ min (24h pre-t₀)",
     # Creatinine trajectory
     "cr_slope_pre":         "Creatinine slope (7d pre-t₀)",
     "n_cr_pre":             "No. prior creatinine values",
     # Calendar
-    "year":                 "Calendar year",
+    "year":                 "Calendar year (date-shifted)",
 }
 
 # ICU type dummy labels (strip "cu_" prefix, shorten)
@@ -132,7 +134,7 @@ def clean_label(raw):
 DOMAINS = {
     "Demographics":    ["female","anchor_age","race_white","race_black"],
     "Kidney":          ["log_baseline_cr","ckd_proxy","ckd","cr_slope_pre","n_cr_pre"],
-    "Comorbidities":   ["liver_disease","heart_failure","sepsis","cancer","diabetes","electrolyte_disorder"],
+    "Comorbidities":   ["has_prior_admission","liver_disease","heart_failure","sepsis","cancer","diabetes","electrolyte_disorder"],
     "Severity":        ["vasopressor_pre","gcs_min_pre","hr_max_pre","spo2_min_pre"],
     "Timing":          ["hours_from_icu_admit","los_hours","year"],
     "ICU Type":        [],  # filled dynamically
@@ -182,9 +184,10 @@ def fig_cohort_flow(df):
     keep_ps  = (cohort.index.isin(cohort.index))  # placeholder; actual trim done below
     n_primary = len(cohort)
 
-    # rough trim count from results CSV
-    n_trimmed = n_primary - 38266
-    n_analytic = 38266
+    # trimmed cohort size from the results CSV
+    res = pd.read_csv(os.path.join(OUT_DIR, "results_summary.csv"))
+    n_analytic = int(res.loc[res.analysis.str.startswith("Primary AIPW"), "n"].iloc[0])
+    n_trimmed = n_primary - n_analytic
     n_lr = cohort.fluid_type.eq("LR").sum()
     n_ns = cohort.fluid_type.eq("NS").sum()
 
@@ -733,28 +736,20 @@ def fig_subgroup_forest(res_csv):
 # =============================================================================
 # FIGURE 7+8 — PS Matching
 # =============================================================================
-def fig_matching(cohort, ps_full):
+def fig_matching(parquet_path):
     print("Figure 7: PS matching overlap")
 
-    from sklearn.neighbors import NearestNeighbors
-
-    treat = cohort["treat"].values
-    logit_ps = np.log(np.clip(ps_full, 1e-6, 1-1e-6) /
-                      np.clip(1-ps_full, 1e-6, 1-1e-6))
+    import ps_matching as psm
+    cohort, cov_cols = psm.prepare_cohort(parquet_path)
+    A = cohort["treat"].values
+    ps_all, _, _ = psm.fit_ps(cohort[cov_cols].values, A)
+    keep = (ps_all >= 0.05) & (ps_all <= 0.95)
+    cohort = cohort[keep].reset_index(drop=True)
+    ps_full, treat = ps_all[keep], A[keep]
+    logit_ps = np.log(ps_full / (1 - ps_full))
     caliper = 0.2 * logit_ps.std()
-
-    lr_idx = np.where(treat == 1)[0]
-    ns_idx = np.where(treat == 0)[0]
-    lr_logit = logit_ps[lr_idx].reshape(-1, 1)
-    ns_logit = logit_ps[ns_idx].reshape(-1, 1)
-
-    nn = NearestNeighbors(n_neighbors=1, algorithm="ball_tree")
-    nn.fit(ns_logit)
-    dists, matches = nn.kneighbors(lr_logit)
-    within = dists.flatten() <= caliper
-
-    matched_lr = lr_idx[within]
-    matched_ns = ns_idx[matches.flatten()[within]]
+    lr_idx, ns_idx = np.where(treat == 1)[0], np.where(treat == 0)[0]
+    matched_lr, matched_ns = psm.match_1to1(logit_ps[lr_idx], logit_ps[ns_idx], lr_idx, ns_idx, caliper)
     n_pairs = len(matched_lr)
 
     ps_lr_m = ps_full[matched_lr]
@@ -768,8 +763,8 @@ def fig_matching(cohort, ps_full):
         axes[0].hist(ps_arr, bins=70, alpha=0.5, color=col, label=fluid, density=True, linewidth=0)
     axes[0].set_title("A   Before matching", fontsize=12, fontweight="bold", loc="left")
     axes[0].set_xlabel("Propensity Score"); axes[0].set_ylabel("Density")
-    axes[0].set_xlim(0, 1); axes[0].legend()
-    axes[0].text(0.98, 0.97, f"All  LR n={treat.sum():,}  NS n={(1-treat).sum():,}",
+    axes[0].set_xlim(0, 1); axes[0].legend(loc="center")
+    axes[0].text(0.98, 0.97, f"Trimmed  LR n={treat.sum():,}  NS n={(1-treat).sum():,}",
                  transform=axes[0].transAxes, ha="right", va="top", fontsize=9,
                  bbox=dict(fc="white", ec="#BDBDBD", pad=2, alpha=0.9))
 
@@ -778,7 +773,7 @@ def fig_matching(cohort, ps_full):
     axes[1].hist(ps_ns_m, bins=50, alpha=0.5, color=NS_COL, label="NS (matched)", density=True, linewidth=0)
     axes[1].set_title("B   After 1:1 matching", fontsize=12, fontweight="bold", loc="left")
     axes[1].set_xlabel("Propensity Score"); axes[1].set_ylabel("Density")
-    axes[1].set_xlim(0, 1); axes[1].legend()
+    axes[1].set_xlim(0, 1); axes[1].legend(loc="upper right", bbox_to_anchor=(1, 0.8))
     axes[1].text(0.98, 0.97, f"Matched pairs n={n_pairs:,}\ncaliper = {caliper:.3f} (0.2×SD logit)",
                  transform=axes[1].transAxes, ha="right", va="top", fontsize=9,
                  bbox=dict(fc="white", ec="#BDBDBD", pad=2, alpha=0.9))
@@ -786,7 +781,7 @@ def fig_matching(cohort, ps_full):
     fig.suptitle("Figure 7. Propensity Score Distribution Before and After 1:1 Nearest-Neighbour Matching",
                  fontsize=12, fontweight="bold", x=0.02, ha="left", y=1.01)
     save("fig_matching_ps.png")
-    return matched_lr, matched_ns
+    fig_matching_balance(cohort, cov_cols, ps_full, matched_lr, matched_ns)
 
 
 def fig_matching_balance(cohort, cov_cols, ps_full, matched_lr, matched_ns):
@@ -850,7 +845,7 @@ def fig_matching_balance(cohort, cov_cols, ps_full, matched_lr, matched_ns):
 
     pct_b = 100 * np.mean([v < 0.1 for v in smd_unmatched.values()])
     pct_a = 100 * np.mean([v < 0.1 for v in smd_matched.values()])
-    ax.text(0.98, 0.01, f"|SMD| < 0.10: {pct_b:.0f}% → {pct_a:.0f}% after matching",
+    ax.text(0.98, 0.12, f"|SMD| < 0.10: {pct_b:.0f}% → {pct_a:.0f}% after matching",
             transform=ax.transAxes, ha="right", va="bottom", fontsize=9,
             bbox=dict(fc="white", ec="#BDBDBD", pad=3, alpha=0.9))
     ax.legend(loc="lower right", framealpha=0.9, fontsize=9)
@@ -1012,7 +1007,7 @@ def fig_table1(cohort):
 
     if "ckd" in df.columns:
         rows.append(("", "", "", ""))
-        for col, lbl in [("ckd","CKD (ICD-coded)"),("liver_disease","Liver disease"),
+        for col, lbl in [("has_prior_admission","Prior admission on record"),("ckd","CKD (prior admission)"),("liver_disease","Liver disease"),
                           ("heart_failure","Heart failure"),("sepsis","Sepsis"),
                           ("cancer","Cancer"),("diabetes","Diabetes"),
                           ("electrolyte_disorder","Electrolyte disorder")]:
@@ -1023,7 +1018,7 @@ def fig_table1(cohort):
         rows.append(("", "", "", ""))
         add("Vasopressor pre-t₀, % (n)", pct(lr,"vasopressor_pre"), pct(ns,"vasopressor_pre"), smd_val("vasopressor_pre"))
     if "gcs_min_pre" in df.columns:
-        add("GCS min (24h pre-t₀), median [IQR]", med_iqr(lr,"gcs_min_pre"), med_iqr(ns,"gcs_min_pre"), smd_val("gcs_min_pre"))
+        add("GCS total min (3–15), median [IQR]", med_iqr(lr,"gcs_min_pre"), med_iqr(ns,"gcs_min_pre"), smd_val("gcs_min_pre"))
     if "hr_max_pre" in df.columns:
         add("HR max (24h pre-t₀), median [IQR]", med_iqr(lr,"hr_max_pre"), med_iqr(ns,"hr_max_pre"), smd_val("hr_max_pre"))
 
@@ -1031,7 +1026,7 @@ def fig_table1(cohort):
     add("Hours to first fluid, median [IQR]",
         med_iqr(lr,"hours_from_icu_admit"), med_iqr(ns,"hours_from_icu_admit"),
         smd_val("hours_from_icu_admit"))
-    add("ICU LOS at admission (h), median [IQR]",
+    add("ICU length of stay (h; post-treatment), median [IQR]",
         med_iqr(lr,"los_hours"), med_iqr(ns,"los_hours"), smd_val("los_hours"))
 
     rows.append(("", "", "", ""))
@@ -1101,7 +1096,7 @@ def fig_table1(cohort):
                 color="#BDBDBD", lw=0.6, zorder=4)
 
     ax.set_title("Table 1. Baseline Characteristics by Initial ICU Fluid Group\n"
-                 "(Primary analytic cohort, before IPTW)",
+                 "(Eligible cohort, before trimming and IPTW)",
                  fontsize=13, fontweight="bold", loc="left", pad=8)
 
     fig.tight_layout(rect=[0, 0, 1, 0.98])
@@ -1124,7 +1119,7 @@ def main(parquet_path):
     print(f"Loaded: {len(df):,} rows, {df.shape[1]} columns")
 
     ENRICHED_COLS = ["ckd","liver_disease","heart_failure","sepsis","cancer",
-                     "diabetes","electrolyte_disorder","vasopressor_pre",
+                     "diabetes","electrolyte_disorder", "has_prior_admission","vasopressor_pre",
                      "gcs_min_pre","hr_max_pre","spo2_min_pre","cr_slope_pre","n_cr_pre","year"]
 
     # Build cohort
@@ -1178,8 +1173,9 @@ def main(parquet_path):
     fig_love_plot(cov_cols, smd_before, smd_after)
     fig_aipw_forest(res_csv)
     fig_subgroup_forest(res_csv)
-    ml, mn = fig_matching(cohort, ps_full)
-    fig_matching_balance(cohort, cov_cols, ps_full, ml, mn)
+    # Use the matched set behind the reported estimate (ps_matching.py: trimmed cohort,
+    # greedy 1:1 without replacement).
+    fig_matching(parquet_path)
     fig_competing_events(ct)
     fig_table1(cohort)
 

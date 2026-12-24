@@ -1,7 +1,7 @@
 # 04_eicu: multicenter ICU replication (eICU-CRD 2.0)
 
 Same target trial as `01_mimic`, run in the eICU Collaborative Research Database
-(208 US hospitals, 2014 to 2015). It tests whether the critical-care null seen in
+(208 US hospitals, 2014 to 2015). It tests whether the critical-care result in
 MIMIC-IV (one hospital) holds across many hospitals.
 
 ## Run
@@ -44,8 +44,8 @@ indicator for each hospital with at least 100 eligible stays.
 - **Hospital is a confounder.** Fluid choice varies mainly between hospitals, so the models
   include hospital indicators and the bootstrap resamples hospitals (cluster bootstrap).
   SA9 drops the hospital indicators to show their effect.
-- **No post-treatment covariates.** MIMIC's model includes ICU length of stay, which is
-  measured after the fluid; eICU does not.
+- **No post-treatment covariates.** Neither model uses ICU length of stay, which is measured
+  after the fluid. It was removed from the MIMIC model on 2026-12-18.
 - **Real AKI times.** Fine-Gray uses the time of the first creatinine that meets the AKI
   criteria; death without AKI is the competing event; follow-up ends at hospital discharge
   or day 7. Standard errors are clustered by hospital.

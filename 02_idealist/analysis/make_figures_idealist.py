@@ -65,8 +65,8 @@ def save(name):
 def fig_cohort_flow(stats: dict):
     """stats keys: n_all, n_lr_raw, n_ns_raw, n_no_cr, n_eligible,
                    n_prev_aki, n_primary, n_trimmed, n_analytic, n_lr, n_ns"""
-    fig, ax = plt.subplots(figsize=(9.6, 11))
-    ax.set_xlim(-0.6, 11.0); ax.set_ylim(0, 11); ax.axis("off")
+    fig, ax = plt.subplots(figsize=(11, 11))
+    ax.set_xlim(-0.6, 12.6); ax.set_ylim(0, 11); ax.axis("off")
 
     def box(x, y, w, h, text, color="#FFFFFF", ec="#37474F", lw=1.5, fontsize=10, bold=False):
         rect = FancyBboxPatch((x-w/2, y-h/2), w, h,
@@ -99,21 +99,21 @@ def fig_cohort_flow(stats: dict):
     s = stats
 
     box(5, ys[0], 5.5, 0.9,
-        f"IDEALIST Surgical Cohort\nAll OR cases with intraop LR or NS\n"
-        f"n = {s['n_all']:,}  (LR {s['n_lr_raw']:,} · NS {s['n_ns_raw']:,})",
+        f"IDEALIST Surgical Cohort\nIntraoperative LR or NS with linked outcome\n"
+        f"n = {s['n_all']:,} of 458,482 cases",
         color="#E3F2FD", ec=LR_COL, lw=2, fontsize=10)
 
     arrow(5, ys[0], ys[1], pad_top=0.47, pad_bot=0.45)
-    excl_box(5.95, (ys[0]+ys[1])/2,
-             f"Missing baseline or\nfollow-up creatinine\nn = {s['n_no_cr']:,}",
+    excl_box(8.2, (ys[0]+ys[1])/2,
+             f"Missing baseline\ncreatinine\nn = {s['n_no_cr']:,}",
              side="right", feed_x=5.0)
 
     box(5, ys[1], 5.5, 0.85,
-        f"Baseline AND follow-up creatinine present\nn = {s['n_eligible']:,}",
+        f"Baseline creatinine present\nn = {s['n_eligible']:,}",
         color="#F3E5F5", ec="#6A1B9A", fontsize=10)
 
     arrow(5, ys[1], ys[2], pad_top=0.45, pad_bot=0.45)
-    excl_box(5.95, (ys[1]+ys[2])/2,
+    excl_box(8.2, (ys[1]+ys[2])/2,
              f"Prevalent AKI proxy\n(baseline Cr > 4.0 mg/dL)\nn = {s['n_prev_aki']:,}",
              side="right", feed_x=5.0)
 
@@ -141,7 +141,7 @@ def fig_cohort_flow(stats: dict):
                 arrowprops=dict(arrowstyle="-|>", color="#37474F", lw=1.6, mutation_scale=12))
 
     excl_y = (ys[3] + ys[4]) / 2 - 0.15
-    excl_box(7.7, excl_y,
+    excl_box(8.6, excl_y,
              f"PS outside [0.05, 0.95]\n(poor overlap)\nn = {s['n_trimmed']:,}",
              side="right", feed_x=7.4)
 
@@ -256,13 +256,14 @@ def fig_cif(fg_csv):
             arm = df[df.A == (1 if fluid == "LR" else 0)]
             ev  = arm[arm.E == event_id].sort_values("T")
             if ev.empty: continue
-            # Simple step-function CIF (illustrative)
-            ax.step(ev["T"].values, np.linspace(0, len(ev)/len(arm), len(ev)),
-                    color=col, ls=ls, label=fluid, lw=2)
+            # Event dates are not available: one nominal step at day 3.5
+            h = len(ev) / len(arm)
+            ax.step([0, 3.5, 7], [0, h, h], where="post",
+                    color=col, ls=ls, label=f"{fluid} ({100*h:.1f}%)", lw=2)
         ax.set_xlabel("Days since surgery")
         ax.set_ylabel("Cumulative incidence")
         ax.set_title(title); ax.legend()
-    fig.suptitle("IDEALIST: Competing-Risks Cumulative Incidence", fontsize=13, fontweight="bold")
+    fig.suptitle("IDEALIST: Unadjusted Cumulative Incidence (events drawn at a nominal day 3.5)", fontsize=13, fontweight="bold")
     save("fig_cif_idealist.png")
 
 
@@ -275,13 +276,15 @@ def fig_evalue(evalue_csv):
     ev = float(ev_df["evalue_point"].iloc[0])
 
     fig, ax = plt.subplots(figsize=(6, 5))
-    rr_range = np.linspace(1.0, 5.0, 300)
-    # E-value curve: bias = x + sqrt(x*(x-1))
-    bias = rr_range + np.sqrt(rr_range * (rr_range - 1))
+    # Joint confounder strengths that would just explain the observed RR
+    rr = max(rr, 1 / rr)
+    rr_range = np.linspace(rr * 1.01, 5.0, 400)
+    bias = rr * (rr_range - 1) / (rr_range - rr)
     ax.plot(rr_range, bias, color=LR_COL, lw=2)
     # Mark primary estimate
     ax.scatter([ev], [ev], color=RED_SIG, zorder=5, s=80)
     ax.text(ev + 0.05, ev + 0.02, f"E-value = {ev:.2f}", fontsize=10, color=RED_SIG)
+    ax.set_xlim(1, 5); ax.set_ylim(1, 5)
     ax.set_xlabel("RR: unmeasured confounder ↔ treatment")
     ax.set_ylabel("RR: unmeasured confounder ↔ outcome")
     ax.set_title("IDEALIST: E-value Sensitivity to Unmeasured Confounding", fontweight="bold")
@@ -316,13 +319,14 @@ def main():
     n_trimmed  = n_primary - n_analytic
     n_lr       = int(cohort[cohort.baseline_creatinine <= 4.0].fluid_type.eq("LR").sum())
     n_ns       = int(cohort[cohort.baseline_creatinine <= 4.0].fluid_type.eq("NS").sum())
-    n_all      = len(cohort)
+    # Counts before eligibility, from the extract_cohort.py log (job 55793420)
+    n_all, n_no_cr, n_prev_aki = 148129, 275, 3833
+    assert n_all - n_no_cr - n_prev_aki == n_primary
 
     stats = dict(
-        n_all=n_all, n_lr_raw=cohort.fluid_type.eq("LR").sum(),
-        n_ns_raw=cohort.fluid_type.eq("NS").sum(),
-        n_no_cr=0, n_eligible=n_primary,  # already filtered in extract step
-        n_prev_aki=0, n_primary=n_primary,
+        n_all=n_all,
+        n_no_cr=n_no_cr, n_eligible=n_all - n_no_cr,
+        n_prev_aki=n_prev_aki, n_primary=n_primary,
         n_trimmed=n_trimmed, n_analytic=n_analytic,
         n_lr=n_lr, n_ns=n_ns,
     )

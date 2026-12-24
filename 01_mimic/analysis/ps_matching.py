@@ -43,7 +43,7 @@ os.makedirs(FIG_DIR, exist_ok=True)
 
 ENRICHED_COMORBIDITY_COLS = [
     "ckd", "liver_disease", "heart_failure", "sepsis",
-    "cancer", "diabetes", "electrolyte_disorder",
+    "cancer", "diabetes", "electrolyte_disorder", "has_prior_admission",
     "vasopressor_pre", "gcs_min_pre", "hr_max_pre", "map_min_pre",
 ]
 

@@ -33,11 +33,11 @@ FIGURES = [
     ("Figure 4. Primary AIPW risk differences, MIMIC-IV vs IDEALIST, with 95% bootstrap CIs and E-values.",
      [(None, "", "comb_primary")]),
     ("Figure 5. Cross-cohort forest plot of the shared sensitivity analyses. Rows alternate MIMIC-IV and "
-     "IDEALIST; red marks statistically significant estimates.",
+     "IDEALIST; red marks intervals that exclude zero.",
      [(None, "", "comb_forest")]),
     ("Figure 6. Subgroup forest plots.",
      [("A", "MIMIC-IV by ICU type and sex", "mimic_sub"), ("B", "IDEALIST by surgical service and sex", "idl_sub")]),
-    ("Figure 7. Competing-risks cumulative incidence of AKI and death by fluid group.",
+    ("Figure 7. Unadjusted competing-risks cumulative incidence of AKI and death by fluid group.",
      [("A", "MIMIC-IV (critical care)", "mimic_cif"), ("B", "IDEALIST (perioperative surgery)", "idl_cif")]),
     ("Figure 8. eICU multicenter replication (90 hospitals): AIPW risk differences with 95% hospital-cluster "
      "bootstrap CIs.", [(None, "", "eicu_forest")]),
@@ -74,7 +74,7 @@ def table2():
             row.append({"text": c.strip("*"), "bold": bold or k == 0, "color": "B71C1C" if bold else "1A1A1A",
                         "align": "left" if j == 0 else "center"})
         rows.append(row)
-    return table(rows, [2700, 1400, 1900, 1500, 1900], pt=PT)
+    return table(rows, [3000, 3200, 3200], pt=PT)
 
 
 def build_appendix(blds):
@@ -99,11 +99,9 @@ def build_appendix(blds):
                         PT + 1, bold=True), keep_next=True, after=80))
     out.append("<w:p><w:r><w:t>NATIVEFIG_comb_table1</w:t></w:r></w:p>")
     out.append(para(run("Table 2. Sensitivity analyses in both cohorts (risk differences in percentage points; "
-                        "Fine-Gray row shows sHR). Red bold marks statistically significant estimates.",
+                        "Fine-Gray row shows sHR).",
                         PT + 1, bold=True), keep_next=True, before=240, after=80))
     out.append(table2())
-    out.append(para(run("Note: several IDEALIST intervals do not contain their point estimates and are being "
-                        "rechecked (see Overall Timeline).", PT, italic=True, color="595959"), before=60, after=200))
     out.append(heading("Supplementary figures", page_break=True))
     figs(SUPPLEMENT)
     return "".join(out)

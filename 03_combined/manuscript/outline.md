@@ -1,5 +1,5 @@
 ---
-title: "Manuscript Outline — Combined MIMIC + IDEALIST"
+title: "Manuscript Outline: MIMIC-IV, IDEALIST and eICU"
 geometry: margin=1in
 papersize: letter
 fontsize: 11pt
@@ -9,7 +9,7 @@ linestretch: 2.0
 
 # Manuscript Outline
 
-**Working Title:** Setting-Specific Effects of Initial Crystalloid Choice on Acute Kidney Injury: A Multi-Cohort Target-Trial Emulation in Critical Care and Perioperative Surgery
+**Working Title:** Lactated Ringer's Versus Normal Saline as the Initial Crystalloid and Acute Kidney Injury: A Multi-Cohort Target-Trial Emulation in Critical Care and Perioperative Surgery
 
 **Authors:** Ahmed Soliman · Daling Shi  
 **Target Journal:** Critical Care Medicine / NEJM Evidence / JASN
@@ -18,10 +18,10 @@ linestretch: 2.0
 
 ## I. Abstract (~250 words)
 
-- Background: crystalloid controversy, gap in comparative evidence across settings
-- Methods: target-trial emulation, AIPW, two independent cohorts
-- Results: MIMIC null (−0.13 pp); IDEALIST signal (−0.93 pp)
-- Conclusion: setting-specific heterogeneity; perioperative surgery more sensitive
+- Background: trials tested fluid policies, not the first-fluid choice
+- Methods: target-trial emulation, AIPW, two main cohorts plus eICU replication
+- Results: MIMIC-IV −1.57 pp (−2.71 to −0.66), −0.03 pp after matching; IDEALIST +0.50 pp (+0.05 to +0.88); eICU +2.11 pp (−1.66 to +5.80)
+- Conclusion: no consistent AKI benefit of LR as the first crystalloid; the MIMIC-IV reduction is sensitive to comorbidity measurement
 
 ---
 
@@ -30,16 +30,16 @@ linestretch: 2.0
 1. Clinical context: LR vs NS debate, SMART and PLUS trials, residual uncertainty
 2. Gap: no direct comparison of initial fluid choice effect across care settings
 3. Target-trial emulation as the methodological solution
-4. **Contributions** (6 numbered points)
-5. Hypothesis: effect differs between critical care and perioperative surgery
+4. Aim: test whether any first-fluid effect is consistent across settings
 
 ---
 
 ## III. Methods
 
 ### A. Data Sources
-- MIMIC-IV: critical-care EHR, BIDMC 2008–2019
+- MIMIC-IV: critical-care EHR, BIDMC 2008–2022
 - IDEALIST: perioperative EHR, University of Florida Health 2012–2024
+- eICU-CRD: 208 US hospitals, 2014–2015 (multicenter replication)
 
 ### B. Target Trial Specification (parallel for both cohorts)
 - Eligibility criteria
@@ -55,15 +55,16 @@ linestretch: 2.0
 
 ### D. Estimation
 - AIPW doubly-robust estimator
-- Bootstrap CIs (200 reps MIMIC; 50 reps IDEALIST)
+- Bootstrap CIs, 200 replicates (stays in MIMIC-IV, patients in IDEALIST, hospitals in eICU)
 
-### E. Sensitivity Analyses (pre-specified, identical structure)
+### E. Sensitivity Analyses (shared structure)
 - SA1: No PS trimming
 - SA2: Stricter baseline Cr ≤ 2.0
 - SA3: Composite death-or-AKI
 - SA4: IPTW-only
 - SA5: Shorter AKI window (48h / 3-day)
 - SA6a: Baseline Cr ≤ 3.0
+- SA11 and SA12 (IDEALIST, added after the pipeline correction): ESRD excluded; first surgery per patient
 - PS matching (1:1 NN)
 - Fine-Gray competing risks
 - E-value unmeasured confounding
@@ -91,41 +92,40 @@ linestretch: 2.0
 - Figure 3: PS overlap (MIMIC | IDEALIST)
 
 ### C. Primary Results
-- **Figure 4: Primary comparison panel** (new — MIMIC vs IDEALIST head-to-head)
-- MIMIC: −0.13 pp (CI −1.31 to +0.87), null, E-value 1.08
-- IDEALIST: −0.93 pp (CI −0.91 to −0.07), significant, E-value 1.32
+- **Figure 4:** primary comparison, MIMIC-IV and IDEALIST
+- MIMIC-IV: −1.57 pp (CI −2.71 to −0.66), E-value 1.35 (limit 1.20); −0.91 pp with index-stay comorbidity codes
+- IDEALIST: +0.50 pp (CI +0.05 to +0.88), E-value 1.26 (limit 1.07)
+- eICU: +2.11 pp (CI −1.66 to +5.80), E-value 1.56 (limit 1.00); Figure 8
 
 ### D. Sensitivity Analyses
-- **Figure 5: Cross-cohort forest plot** (new — shared SAs, both cohorts)
+- **Figure 5:** cross-cohort forest plot of the shared analyses
 - Table 2: Full sensitivity results (both cohorts)
 
 ### E. Subgroup Analyses
 - Figure 6: Subgroup forest (MIMIC ICU-type | IDEALIST surgery-type)
-- Notable: MICU protective (−4.69 pp); ORTHO NS favored (+0.69 pp)
+- Exploratory: medical ICU −5.17 pp; elective surgery +2.19 pp; women in IDEALIST +1.24 pp
 
 ### F. Competing Risks and Unmeasured Confounding
 - Figure 7: CIF plots (MIMIC | IDEALIST)
-- Fine-Gray sHR: MIMIC 1.02 (null); IDEALIST 0.956 (significant)
-- E-values: MIMIC 1.08 (crosses null); IDEALIST 1.32 (does not)
+- Fine-Gray sHR: MIMIC-IV 0.97 (0.91 to 1.03); IDEALIST 1.045 (0.996 to 1.096); eICU 0.94 (0.80 to 1.11)
 
 ---
 
 ## V. Discussion
 
-1. **Main finding:** setting-specific heterogeneity — null in critical care, signal in surgery
-2. **Mechanistic explanation:** surgical AKI window, volume × composition interaction
-3. **MICU subgroup:** hypothesis-generating protective LR signal in medical ICU
-4. **ORTHO subgroup:** NS favored — tourniquet, blood loss, different physiology
-5. **Consistency across estimators:** AIPW, IPTW, matching convergent in IDEALIST
-6. **Comparison with RCTs:** SMART/PLUS — policy-level vs first-choice emulation
-7. **Limitations:** residual confounding, AKI phenotype (creatinine only), generalizability
-8. **Implications:** perioperative LR as default may reduce postoperative AKI
+1. **Main finding:** no consistent AKI benefit of LR as the first crystalloid; the MIMIC-IV reduction disappears after matching
+2. **Opposite signs in MIMIC-IV and IDEALIST:** difference 2.07 pp (0.97 to 3.18); comorbidity measurement, populations, ascertainment or residual confounding
+3. **Why the first choice may matter little:** small share of total fluid; later fluids are mixed
+4. **Subgroups:** medical ICU, elective surgery and women; exploratory only
+5. **Comparison with RCTs:** SMART, SALT-ED and PLUS tested policies for all fluids
+6. **Future directions:** per-protocol effect; multicenter surgical cohort
+7. **Limitations:** residual confounding, creatinine-only AKI, outcome linkage in IDEALIST, few LR-first patients in eICU, comorbidities known only from prior admissions in MIMIC-IV, nominal AKI event times
 
 ---
 
 ## VI. Conclusions
 
-One paragraph: null in critical care, protective signal in perioperative surgery, robust across SAs, E-value supports causality in IDEALIST, clinical implication.
+One paragraph: no consistent AKI reduction from the first-fluid choice; prevention efforts should address the overall fluid strategy.
 
 ---
 
@@ -146,9 +146,10 @@ One paragraph: null in critical care, protective signal in perioperative surgery
 | 1A/1B | Cohort flow diagrams (MIMIC / IDEALIST) |
 | 2 | Love plots — covariate balance before/after IPTW |
 | 3 | PS overlap histograms |
-| **4** | **Primary estimates comparison (new cross-cohort panel)** |
+| **4** | **Primary estimates comparison ** |
 | **5** | **Cross-cohort forest plot (shared SAs)** |
 | 6 | Subgroup forest plots |
 | 7 | CIF competing risks |
-| **T1** | **Unified Table 1 (new)** |
+| 8 | eICU replication forest plot |
+| **T1** | **Unified Table 1** |
 | T2 | Full sensitivity results table |

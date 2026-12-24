@@ -8,139 +8,126 @@ linestretch: 2.0
 
 # Combined Project Progress Report
 
-**Course:** GMS 7858 — Causal Artificial Intelligence for Health Research, University of Florida  
+**Course:** GMS 7858, Causal Artificial Intelligence for Health Research, University of Florida  
 **Team:** Ahmed Soliman · Daling Shi  
-**Date:** November 2026  
-**Project Title:** Setting-Specific Effects of Initial Crystalloid Choice on AKI: A Multi-Cohort Target-Trial Emulation
+**Date:** December 2026 (replaces the November 2026 version)  
+**Project Title:** Lactated Ringer's Versus Normal Saline as the Initial Crystalloid and AKI: A Multi-Cohort Target-Trial Emulation
 
 ---
 
 ## 1. Project Overview
 
-This project emulates target trials of the initial intravenous crystalloid choice (Lactated Ringer's vs Normal Saline) on seven-day incident acute kidney injury (AKI) in two independent cohorts: MIMIC-IV (critical care, n=38,266 primary analytic) and IDEALIST (perioperative surgery, n=232,539 primary analytic). The critical-care emulation was replicated in the multicenter eICU Collaborative Research Database (90 US hospitals, n=9,660 primary analytic). The core method is augmented inverse-probability weighting (AIPW) with propensity-score trimming and bootstrap confidence intervals, implemented identically in both cohorts to enable cross-cohort comparison.
+This project emulates target trials of the initial intravenous crystalloid choice (Lactated Ringer's [LR] or normal saline [NS]) on seven-day incident acute kidney injury (AKI). The two main cohorts are MIMIC-IV (critical care, n=38,342 after trimming) and IDEALIST (perioperative surgery, n=122,900 surgeries after trimming). The critical-care emulation was replicated in the multicenter eICU Collaborative Research Database (90 US hospitals, n=9,660 after trimming). All three analyses use augmented inverse-probability weighting (AIPW) with propensity-score trimming and bootstrap confidence intervals.
 
----
+**Main finding.** No cohort gives consistent evidence that choosing LR over NS as the first crystalloid lowers seven-day AKI risk. In MIMIC-IV the primary estimate favors LR (−1.57 pp), although it is close to zero after propensity-score matching (−0.03 pp). It falls to −0.91 pp, with an interval that includes zero, when comorbidities come from index-stay codes. The IDEALIST estimate is a small excess risk with LR, and the eICU replication is imprecise but compatible with no effect. In IDEALIST, unmeasured confounding with a risk ratio of 1.07 could move the interval to include zero. The medical ICU, elective surgery and female subgroup findings are exploratory. In MIMIC-IV the lower composite of death or AKI was driven largely by mortality, so it is not evidence of kidney protection.
 
-## 2. Completed Work
+## 2. Corrections Since the Earlier Version
 
-### 2.1 MIMIC-IV Analysis — COMPLETE
+Earlier versions of this report, dated November 2026, described a protective effect of LR in surgery (−0.93 pp) and a setting-specific difference between cohorts. Those conclusions are withdrawn.
 
-| Item | Status |
+- **IDEALIST:** outcomes had been joined by hospital encounter and not by surgery, which duplicated 144,021 surgeries into 250,532 rows. The AIPW weights were also wrong, and the bootstrap did not account for repeat patients. All three were fixed and the analysis was rerun on December 15, 2026.
+- **MIMIC-IV:** the models had adjusted for total ICU length of stay, which is measured after treatment. It was removed and the analysis was rerun on December 18, 2026. The primary estimate moved from −0.13 to −0.91 pp. A second rerun on December 21, 2026 moved it to −1.57 pp. The primary model now uses total GCS and comorbidities from admissions that ended before the first fluid. Two errors were also fixed: SA2 had omitted the clinical covariates, and SA3 had counted any in-hospital death instead of death within seven days.
+- **eICU:** no change.
+
+## 3. Completed Work
+
+| Component | Status |
 |---|---|
-| Cohort extraction (MIMIC-IV) | ✓ |
-| PS model + AIPW primary estimate | ✓ |
-| Sensitivity analyses (SA1–6a, PS matching, Fine-Gray, E-value) | ✓ |
-| Subgroup analyses (sex, ICU type) | ✓ |
-| Publication figures (12 standalone + 4 composite panels) | ✓ |
-| Manuscript (`manuscript.docx`) | ✓ |
-| GMS 7858 Final Report (`final_report.docx`) | ✓ |
+| MIMIC-IV cohort, primary, sensitivity, subgroup, matching, Fine-Gray and E-value analyses | Complete, rerun December 21 |
+| IDEALIST cohort, primary, sensitivity, subgroup, matching, Fine-Gray and E-value analyses | Complete, rerun December 15 |
+| eICU replication with hospital indicators and a hospital-cluster bootstrap | Complete |
+| MIMIC-IV, IDEALIST and combined manuscripts | Rewritten with corrected results |
+| MIMIC-IV final report, combined final report and manuscript outline | Rewritten with corrected results |
 
-**Primary result:** RD −0.13 pp (CI −1.31, +0.87) — precise null. E-value 1.08 (crosses null).
+## 4. Remaining Work
 
-### 2.2 IDEALIST Analysis — COMPLETE
+1. Authors to complete the correspondence, acknowledgements, AI use and ethics statements in the three manuscripts.
+2. Co-author review of the corrected results and conclusions.
+3. Confirmation of authorship, target journal and timeline.
+4. Co-author decision on how to present the MIMIC-IV estimate, given its dependence on the comorbidity source.
 
-| Item | Status |
-|---|---|
-| Cohort extraction (250,532 eligible) | ✓ |
-| PS model + AIPW primary estimate | ✓ |
-| Sensitivity analyses (SA1–6a, PS matching, Fine-Gray, E-value) | ✓ |
-| Subgroup analyses (sex, surgery type) | ✓ |
-| Publication figures (7 figures) | ✓ |
-| Manuscript (`manuscript_idealist.docx`) | ✓ |
+## 5. Key Results
 
-**Primary result:** RD −0.93 pp (CI −0.91, −0.07) — significant LR protective effect. E-value 1.32 (does not cross null).
+Risk differences (RD) are LR minus NS in percentage points (pp). Fine-Gray rows report a subdistribution hazard ratio (sHR).
 
-### 2.3 eICU Multicenter Replication — COMPLETE
+### MIMIC-IV (critical care)
 
-| Item | Status |
-|---|---|
-| Cohort extraction (21,594 eligible, 90 hospitals) | ✓ |
-| PS model with hospital indicators + AIPW primary estimate | ✓ |
-| Sensitivity analyses (SA1–6a, SA9, PS matching, Fine-Gray, E-value) | ✓ |
-| Subgroup analyses (sex, ICU type) | ✓ |
-| Hospital-cluster bootstrap (200 replicates) | ✓ |
+| Analysis | n | RD (pp) | 95% CI | CI excludes null |
+|---|---|---|---|---|
+| Primary AIPW | 38,342 | −1.57 | (−2.71, −0.66) | Yes, favors LR |
+| SA1: No PS trimming | 41,383 | −1.27 | (−2.53, −0.22) | Yes, favors LR |
+| SA2: Baseline Cr ≤ 2.0 | 35,277 | −1.35 | (−2.62, −0.13) | Yes, favors LR |
+| SA3: Death or AKI | 38,342 | −3.71 | (−4.71, −2.72) | Yes, favors LR |
+| SA4: IPTW only | 38,342 | −1.26 | (−2.24, −0.28) | Yes, favors LR |
+| SA5: 48-hour AKI window | 38,231 | +0.10 | (−0.88, +0.91) | No |
+| SA6a: Baseline Cr ≤ 3.0 | 37,463 | −1.26 | (−2.43, −0.10) | Yes, favors LR |
+| PS matching (1:1) | 6,505 pairs | −0.03 | (−1.60, +1.46) | No |
+| Medical ICU subgroup | 7,611 | −5.17 | (−7.71, −2.61) | Yes, favors LR |
+| Male subgroup | 22,029 | −2.18 | (−3.52, −0.77) | Yes, favors LR |
+| Fine-Gray sHR | 41,383 | 0.97 | (0.91, 1.03) | No |
+| E-value (CI limit) | | 1.35 | (1.20) | |
 
-**Primary result:** RD +2.11 pp (CI −1.66, +5.80), null, replicating MIMIC-IV. E-value 1.56 (crosses null).
+**MIMIC-IV primary estimate by confounder definition**
 
-### 2.4 Combined Analysis — COMPLETE
+| Confounder definition | Covariates | n | Estimate (pp) | 95% CI |
+|---|---|---|---|---|
+| Primary: prior-admission comorbidities, total GCS | 38 | 38,342 | −1.57 | (−2.71, −0.66) |
+| Index-stay comorbidities, GCS eye-opening score | 37 | 38,320 | −0.91 | (−1.95, +0.18) |
+| Index-stay comorbidities, total GCS | 37 | 38,331 | −0.96 | (−2.01, +0.05) |
+| Prior-admission comorbidities, GCS eye-opening score | 38 | 38,325 | −1.40 | (−2.52, −0.43) |
+| No comorbidity codes, total GCS | 30 | 38,475 | −1.48 | (−2.65, −0.55) |
+| Primary, intubated patients scored 15 | 38 | 38,379 | −1.12 | (−2.17, −0.13) |
+| Primary, approximate calendar year | 38 | 37,679 | −1.72 | (−2.81, −0.67) |
 
-| Item | Status |
-|---|---|
-| Cross-cohort primary comparison figure | ✓ |
-| Cross-cohort forest plot (shared SAs) | ✓ |
-| Unified Table 1 figure | ✓ |
-| Manuscript outline | ✓ |
-| Combined manuscript (`manuscript_combined.docx`, with eICU replication) | ✓ |
-| Combined final report (`final_report_combined.docx`) | ✓ |
-| Combined progress report (this document) | ✓ |
+### IDEALIST (perioperative surgery)
 
----
+| Analysis | n | RD (pp) | 95% CI | CI excludes null |
+|---|---|---|---|---|
+| Primary AIPW | 122,900 | +0.50 | (+0.05, +0.88) | Yes, against LR |
+| SA1: No PS trimming | 144,021 | −0.51 | (−1.39, +0.26) | No |
+| SA2: Baseline Cr ≤ 2.0 | 119,756 | +0.56 | (+0.07, +1.01) | Yes, against LR |
+| SA3: Death or AKI | 122,900 | +0.04 | (−0.47, +0.49) | No |
+| SA4: IPTW only | 122,900 | +0.52 | (+0.00, +1.00) | Borderline |
+| SA5: 3-day AKI window | 122,900 | +0.37 | (−0.09, +0.75) | No |
+| SA6a: Baseline Cr ≤ 3.0 | 121,935 | +0.51 | (+0.09, +0.96) | Yes, against LR |
+| SA11: ESRD excluded | 119,391 | +0.54 | (+0.08, +1.02) | Yes, against LR |
+| SA12: First surgery per patient | 84,652 | +0.93 | (+0.34, +1.45) | Yes, against LR |
+| PS matching (1:1) | 22,186 pairs | +0.37 | (−0.31, +1.02) | No |
+| Elective surgery subgroup | 37,157 | +2.19 | (+1.29, +3.01) | Yes, against LR |
+| Female subgroup | 55,857 | +1.24 | (+0.57, +1.79) | Yes, against LR |
+| Burn surgery subgroup | 2,270 | −2.64 | (−7.32, −0.00) | Borderline |
+| Fine-Gray sHR | 122,900 | 1.045 | (0.996, 1.096) | No |
+| E-value (CI limit) | | 1.26 | (1.07) | |
 
-## 3. Key Results Summary
+### eICU (multicenter critical care)
 
-### MIMIC-IV (Critical Care, n=38,266)
-
-| Analysis | RD (pp) | 95% CI | Sig? |
-|---|---|---|---|
-| Primary AIPW | −0.13 | (−1.31, +0.87) | No |
-| SA3: Death-or-AKI | −3.24 | (−4.22, −2.28) | Yes |
-| SA5: 48h AKI | +1.08 | (+0.33, +2.07) | Yes |
-| MICU subgroup | −4.69 | (−6.87, −2.16) | Yes |
-| Fine-Gray sHR | 1.02 | (0.96, 1.08) | No |
-| E-value | 1.08 | crosses null | — |
-
-### IDEALIST (Perioperative Surgery, n=232,539)
-
-| Analysis | RD (pp) | 95% CI | Sig? |
-|---|---|---|---|
-| Primary AIPW | −0.93 | (−0.91, −0.07) | Yes |
-| SA1: No trim | −1.41 | (−1.76, −0.26) | Yes |
-| SA3: Death-or-AKI | −1.62 | (−1.71, −1.04) | Yes |
-| SA5: 3-day AKI | −1.15 | (−0.89, −0.02) | Yes |
-| Burn Surgery subgroup | −2.10 | (−3.09, −0.42) | Yes |
-| Fine-Gray sHR | 0.956 | (0.931, 0.982) | Yes |
-| E-value | 1.32 | does not cross null | — |
-
-### eICU (Multicenter Critical Care, n=9,660)
-
-| Analysis | RD (pp) | 95% CI | Sig? |
-|---|---|---|---|
-| Primary AIPW | +2.11 | (−1.66, +5.80) | No |
-| SA1: No trim | −1.83 | (−4.44, +2.60) | No |
-| SA3: Death-or-AKI | +1.03 | (−3.28, +5.28) | No |
-| SA5: 48h AKI | +1.53 | (−1.78, +3.85) | No |
-| SA9: No hospital indicators | −0.28 | (−2.82, +3.18) | No |
-| PS matching (1,185 pairs) | 0.00 | (−2.43, +2.83) | No |
-| Fine-Gray sHR | 0.942 | (0.799, 1.112) | No |
-| E-value | 1.56 | crosses null | — |
+| Analysis | n | RD (pp) | 95% CI | CI excludes null |
+|---|---|---|---|---|
+| Primary AIPW | 9,660 | +2.11 | (−1.66, +5.80) | No |
+| SA1: No PS trimming | 21,594 | −1.83 | (−4.44, +2.60) | No |
+| SA3: Death or AKI | 9,660 | +1.03 | (−3.28, +5.28) | No |
+| SA5: 48-hour AKI window | 9,573 | +1.53 | (−1.78, +3.85) | No |
+| SA9: No hospital indicators | 10,883 | −0.28 | (−2.82, +3.18) | No |
+| PS matching (1:1) | 1,185 pairs | 0.00 | (−2.43, +2.83) | No |
+| Fine-Gray sHR | 21,594 | 0.942 | (0.799, 1.112) | No |
+| E-value (CI limit) | | 1.56 | (1.00) | |
 
 **Figure 1.** eICU replication: AIPW risk differences with 95% hospital-cluster bootstrap CIs.
 
-![Figure 1 — eICU replication](../../04_eicu/analysis/fig_eicu_forest.png){ width=100% }
+![Figure 1 — eICU replication](../../04_eicu/analysis/figures/fig_eicu_forest.png){ width=100% }
 
----
+## 6. Methods Summary
 
-## 4. Central Finding
+- **Framework:** target-trial emulation (Hernán and Robins 2016)
+- **Estimator:** AIPW with logistic propensity-score and outcome models
+- **Covariates:** 38 in MIMIC-IV; 54 in IDEALIST (148 model columns); eICU adds hospital indicators
+- **Trimming:** propensity score within [0.05, 0.95], then refit
+- **Bootstrap:** 200 replicates in each cohort, resampling stays (MIMIC-IV), patients (IDEALIST) or hospitals (eICU)
+- **Competing risks:** Fine-Gray subdistribution hazard with death as the competing event
+- **Unmeasured confounding:** E-value (VanderWeele and Ding 2017)
+- **Software:** Python with scikit-learn, pandas, lifelines and matplotlib on HiPerGator (UF Research Computing)
 
-**Setting-specific heterogeneity:** LR = NS in critical care (precise null in MIMIC-IV, replicated across 90 eICU hospitals); LR protective in perioperative surgery (consistent signal, E-value 1.32). This contrast is the primary scientific contribution of the combined project.
-
----
-
-## 5. Methods Summary
-
-- **Framework:** Target-trial emulation (Hernán & Robins 2016)
-- **Estimator:** AIPW (doubly robust)
-- **PS model:** Logistic regression (SAGA solver), ~30–50 covariates per cohort
-- **Trimming:** PS [0.05, 0.95]
-- **Bootstrap:** 200 reps (MIMIC), 50 reps (IDEALIST), 200 hospital-cluster reps (eICU)
-- **eICU adjustment:** hospital indicators in PS and outcome models; covariates at or before time zero only
-- **Competing risks:** Fine-Gray subdistribution hazard (lifelines)
-- **Unmeasured confounding:** E-value (VanderWeele & Ding 2017)
-- **Platform:** Python 3.13, scikit-learn, pandas, lifelines, matplotlib; HiPerGator (UF Research Computing)
-
----
-
-## 6. Author Contributions
+## 7. Author Contributions
 
 **Ahmed Soliman:** Conceptualization, methodology, software, formal analysis, data curation, writing (original draft, all revisions), visualization, project administration.  
 **Daling Shi:** Conceptualization, methodology review, writing (review and editing), validation.
@@ -149,9 +136,10 @@ This project emulates target trials of the initial intravenous crystalloid choic
 
 ## References
 
-1. Hernán MA, Robins JM. Using Big Data to Emulate a Target Trial. *Am J Epidemiol*. 2016;183(8):758–764.
-2. Self WH, Semler MW, et al. Balanced Crystalloids versus Saline in Noncritically Ill Adults. *N Engl J Med*. 2018;378(9):819–828.
-3. Young PJ, Bellomo R, et al. Saline versus Plasma-Lyte 148 for ICU Fluid Therapy. *N Engl J Med*. 2023;388(11):971–982.
-4. VanderWeele TJ, Ding P. Sensitivity Analysis in Observational Research: Introducing the E-Value. *Ann Intern Med*. 2017;167(4):268–274.
-5. Johnson AEW, et al. MIMIC-IV, a freely accessible electronic health record dataset. *Sci Data*. 2023;10(1):1.
-6. Pollard TJ, Johnson AEW, et al. The eICU Collaborative Research Database, a freely available multi-center database for critical care research. *Sci Data*. 2018;5:180178.
+1. Hernán MA, Robins JM. Using Big Data to Emulate a Target Trial When a Randomized Trial Is Not Available. *Am J Epidemiol*. 2016;183(8):758–764.
+2. Self WH, Semler MW, Wanderer JP, et al. Balanced Crystalloids versus Saline in Noncritically Ill Adults. *N Engl J Med*. 2018;378(9):819–828.
+3. Semler MW, Self WH, Wanderer JP, et al. Balanced Crystalloids versus Saline in Critically Ill Adults. *N Engl J Med*. 2018;378(9):829–839.
+4. Finfer S, Micallef S, Hammond N, et al. Balanced Multielectrolyte Solution versus Saline in Critically Ill Adults. *N Engl J Med*. 2022;386(9):815–826.
+5. VanderWeele TJ, Ding P. Sensitivity Analysis in Observational Research: Introducing the E-Value. *Ann Intern Med*. 2017;167(4):268–274.
+6. Johnson AEW, Bulgarelli L, Shen L, et al. MIMIC-IV, a freely accessible electronic health record dataset. *Sci Data*. 2023;10(1):1.
+7. Pollard TJ, Johnson AEW, Raffa JD, et al. The eICU Collaborative Research Database, a freely available multi-center database for critical care research. *Sci Data*. 2018;5:180178.

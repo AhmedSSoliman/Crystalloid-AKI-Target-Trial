@@ -29,8 +29,8 @@ import matplotlib.pyplot as plt
 import matplotlib.image as mpimg
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-# Reads results from and writes figures to $MIMIC_OUT (default: results_no_los/).
-OUT_DIR = os.environ.get("MIMIC_OUT", os.path.join(SCRIPT_DIR, "results_no_los"))
+# Reads results from and writes figures to $MIMIC_OUT (default: results_pre_t0/).
+OUT_DIR = os.environ.get("MIMIC_OUT", os.path.join(SCRIPT_DIR, "results_pre_t0"))
 FIG_DIR    = os.path.join(OUT_DIR, "figures")
 STANDALONE = os.path.join(FIG_DIR, "standalone")
 PANELS     = os.path.join(FIG_DIR, "panels")

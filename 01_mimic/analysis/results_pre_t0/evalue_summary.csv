@@ -1,0 +1,2 @@
+quantity,risk_lr,risk_ns,rr,rr_lower,rr_upper,evalue_point,evalue_ci,crosses_null
+Primary AIPW,0.21571,0.23142,0.9321147696828279,0.882940108892922,0.9715668481548699,1.3523527181993202,1.2028213282489064,False

@@ -15,7 +15,7 @@ from ooxml import Group, para, run, table
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 D = json.load(open(os.path.join(HERE, "figure_data.json")))
-MRES = pd.read_csv(os.path.join(ROOT, "01_mimic", "analysis", "results_no_los", "results_summary.csv"))
+MRES = pd.read_csv(os.path.join(ROOT, "01_mimic", "analysis", "results_pre_t0", "results_summary.csv"))
 IRES = pd.read_csv(os.path.join(ROOT, "02_idealist", "analysis", "results_corrected", "results_summary_idealist.csv"))
 ERES = pd.read_csv(os.path.join(ROOT, "04_eicu", "analysis", "results_summary_eicu.csv"))
 
@@ -379,9 +379,12 @@ def mimic_flow(pt):
 
 def idl_flow(pt):
     f, p = D["idealist"]["flow"], D["idealist"]["ps_trim"]
-    steps = [("top", ["IDEALIST: adult surgical cases with first", "standalone intraoperative LR or NS",
-                      f"n = {f['n_all']:,} (LR {f['n_lr_raw']:,}; NS {f['n_ns_raw']:,})"]),
-             ("elig", ["Eligible cohort: baseline and follow-up creatinine,", "baseline Cr ≤ 4.0 mg/dL",
+    steps = [("top", ["IDEALIST: cases with intraoperative LR or NS", "linked to outcome data",
+                      f"n = {f['n_linked']:,} of 458,482 cases"]),
+             ("excl", ["Excluded: missing", "baseline creatinine", f"n = {f['n_no_cr']:,}"]),
+             ("mid", ["Baseline creatinine present", f"n = {f['n_linked'] - f['n_no_cr']:,}"]),
+             ("excl", ["Excluded: baseline Cr > 4.0 mg/dL", "(prevalent AKI proxy)", f"n = {f['n_prev_aki']:,}"]),
+             ("elig", ["Eligible cohort (baseline Cr ≤ 4.0 mg/dL)",
                        f"n = {f['n_primary']:,} (LR {f['n_lr']:,}; NS {f['n_ns']:,})"]),
              ("excl", ["Excluded: propensity score", "outside [0.05, 0.95]", f"n = {f['n_trimmed']:,}"]),
              ("final", ["Primary analytic cohort (PS-trimmed)", f"n = {f['n_analytic']:,}"])]
@@ -558,10 +561,10 @@ def comb_table1(pt):
                 {"section": "Primary result (AIPW, PS-trimmed)"},
                 ["   Adjusted 7-day AKI risk, LR", f"{mp.risk_lr * 100:.1f}%", f"{ip.risk_lr * 100:.1f}%"],
                 ["   Adjusted 7-day AKI risk, NS", f"{mp.risk_ns * 100:.1f}%", f"{ip.risk_ns * 100:.1f}%"],
-                ["   Risk difference, pp (95% CI)", rd_text(mp), {"text": rd_text(ip), "bold": True, "color": RED}],
+                ["   Risk difference, pp (95% CI)", {"text": rd_text(mp), "bold": True, "color": RED} if is_sig(mp) else rd_text(mp), {"text": rd_text(ip), "bold": True, "color": RED}],
                 ["   E-value (point estimate)", f"{m['evalue']['evalue']:.2f}", f"{i['evalue']['evalue']:.2f}"],
                 ["   Fine-Gray sHR (95% CI)", f"{mf.rd:.3f} ({mf.rd_lower:.3f}–{mf.rd_upper:.3f})",
-                 {"text": f"{i_f.rd:.3f} ({i_f.rd_lower:.3f}–{i_f.rd_upper:.3f})", "bold": True, "color": RED}]]
+                 f"{i_f.rd:.3f} ({i_f.rd_lower:.3f}–{i_f.rd_upper:.3f})"]]
         return table(rows, [3800, 2780, 2780], pt=pt)
     return build
 

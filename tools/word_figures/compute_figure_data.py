@@ -16,9 +16,9 @@ import numpy as np
 import pandas as pd
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-MIMIC_DIR = os.path.join(ROOT, "01_mimic", "analysis", "results_no_los")
+MIMIC_DIR = os.path.join(ROOT, "01_mimic", "analysis", "results_pre_t0")
 IDL_DIR = os.path.join(ROOT, "02_idealist", "analysis", "results_corrected")
-MIMIC_PARQUET = os.path.join(ROOT, "parquet", "cohort_enriched.parquet")
+MIMIC_PARQUET = os.path.join(ROOT, "parquet", "cohort_pre_t0.parquet")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figure_data.json")
 
 sys.path.insert(0, os.path.join(ROOT, "01_mimic", "analysis"))
@@ -64,7 +64,7 @@ def aj_curves(time, event, treat, grid):
 def mimic():
     df = pd.read_parquet(MIMIC_PARQUET)
     enriched = ["ckd", "liver_disease", "heart_failure", "sepsis", "cancer", "diabetes",
-                "electrolyte_disorder", "vasopressor_pre", "gcs_min_pre", "hr_max_pre",
+                "electrolyte_disorder", "has_prior_admission", "vasopressor_pre", "gcs_min_pre", "hr_max_pre",
                 "spo2_min_pre", "cr_slope_pre", "n_cr_pre", "year"]
 
     eligible = df.query("has_baseline_cr==1 and has_followup_cr==1").copy()
@@ -164,14 +164,14 @@ def mimic():
             "ns": miqr(ns, "baseline_creatinine"), "smd": smd("baseline_creatinine")},
            {"label": "CKD proxy (Cr > 1.5), % (n)", "lr": pct(lr, "ckd_proxy"), "ns": pct(ns, "ckd_proxy"),
             "smd": smd("ckd_proxy")}]
-    t1 += [{"section": "Comorbidities"}]
+    t1 += [{"section": "History from admissions before t₀"}]
     t1 += [{"label": f"{l}, % (n)", "lr": pct(lr, c), "ns": pct(ns, c), "smd": smd(c)} for c, l in [
-        ("ckd", "CKD (ICD-coded)"), ("liver_disease", "Liver disease"), ("heart_failure", "Heart failure"),
+        ("has_prior_admission", "Any prior admission on record"), ("ckd", "CKD"), ("liver_disease", "Liver disease"), ("heart_failure", "Heart failure"),
         ("sepsis", "Sepsis"), ("cancer", "Cancer"), ("diabetes", "Diabetes"),
         ("electrolyte_disorder", "Electrolyte disorder")]]
     t1 += [{"section": "Severity (24 h before t₀)"},
            {"label": "Vasopressor before t₀, % (n)", "lr": pct(lr, "vasopressor_pre"), "ns": pct(ns, "vasopressor_pre"), "smd": smd("vasopressor_pre")},
-           {"label": "GCS minimum, median [IQR]", "lr": miqr(lr, "gcs_min_pre"), "ns": miqr(ns, "gcs_min_pre"), "smd": smd("gcs_min_pre")},
+           {"label": "GCS total score (3–15), minimum, median [IQR]", "lr": miqr(lr, "gcs_min_pre"), "ns": miqr(ns, "gcs_min_pre"), "smd": smd("gcs_min_pre")},
            {"label": "Heart rate maximum, median [IQR]", "lr": miqr(lr, "hr_max_pre"), "ns": miqr(ns, "hr_max_pre"), "smd": smd("hr_max_pre")}]
     t1 += [{"section": "Timing"},
            {"label": "Hours to first fluid, median [IQR]", "lr": miqr(lr, "hours_from_icu_admit"), "ns": miqr(ns, "hours_from_icu_admit"), "smd": smd("hours_from_icu_admit")},
@@ -229,6 +229,8 @@ def idealist():
     prim = res[res.analysis == "Primary AIPW (PS-trimmed)"].iloc[0]
     elig = cohort.baseline_creatinine <= 4.0
     flow = {
+        # counts before eligibility come from the extract_cohort.py log (job 55793420)
+        "n_linked": 148129, "n_no_cr": 275, "n_prev_aki": 3833,
         "n_all": len(cohort), "n_lr_raw": int(is_lr.sum()), "n_ns_raw": int((~is_lr).sum()),
         "n_primary": int(elig.sum()), "n_lr": int((is_lr & elig).sum()), "n_ns": int((~is_lr & elig).sum()),
         "n_analytic": int(prim.n), "n_trimmed": int(elig.sum()) - int(prim.n),

@@ -16,6 +16,10 @@ linestretch: 2.0
 
 ---
 
+**Superseded (notice added December 20, 2026).** This is the November 2026 progress report, kept as a record. Its results are out of date and should not be cited: the IDEALIST analysis had an outcome-linkage error, and the MIMIC-IV models adjusted for a post-treatment variable. Corrected results are in the MIMIC-IV final report and the combined reports. The corrected analyses show no consistent AKI benefit of LR.
+
+---
+
 ## 1. Project Overview
 
 This project emulates a target trial of the causal effect of selecting Lactated Ringer's (LR) versus Normal Saline (NS) as the first intravenous crystalloid on seven-day incident acute kidney injury (AKI). We apply the analysis to two independent cohorts: (1) MIMIC-IV, a critical-care database from Beth Israel Deaconess Medical Center, and (2) IDEALIST, a perioperative surgical cohort from the University of Florida Health system.
