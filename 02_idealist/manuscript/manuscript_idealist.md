@@ -68,7 +68,7 @@ The sensitivity and subgroup analyses are listed below. All were prespecified ex
 | SA11 | Excluding end-stage renal disease |
 | SA12 | First surgery per patient |
 | PS matching | 1:1 nearest-neighbor matching, caliper 0.2 SD of the logit PS, patient-cluster bootstrap (1,000 replicates) |
-| Fine-Gray | Subdistribution hazard for AKI with death within 7 days as the competing event, clustered by patient; AKI dates were not available, so all AKI was placed at one nominal time (day 3.5)[10] |
+| Fine-Gray | Subdistribution hazard for AKI with death within 7 days as the competing event, clustered by patient; AKI dates were not available, so all AKI was placed at one nominal time (day 3.5)[8] |
 | E-value | VanderWeele and Ding[5] |
 
 # RESULTS
@@ -200,6 +200,4 @@ In a large perioperative target-trial emulation of 122,900 surgeries after trimm
 5. VanderWeele TJ, Ding P. Sensitivity Analysis in Observational Research: Introducing the E-Value. *Ann Intern Med*. 2017;167(4):268–274.
 6. Semler MW, Self WH, Wanderer JP, et al. Balanced Crystalloids versus Saline in Critically Ill Adults. *N Engl J Med*. 2018;378(9):829–839.
 7. Khwaja A. KDIGO Clinical Practice Guidelines for Acute Kidney Injury. *Nephron Clin Pract*. 2012;120(4):c179–c184.
-8. Austin PC. An Introduction to Propensity Score Methods for Reducing the Effects of Confounding in Observational Studies. *Multivariate Behav Res*. 2011;46(3):399–424.
-9. Robins JM, Hernán MA, Brumback B. Marginal Structural Models and Causal Inference in Epidemiology. *Epidemiology*. 2000;11(5):550–560.
-10. Fine JP, Gray RJ. A Proportional Hazards Model for the Subdistribution of a Competing Risk. *J Am Stat Assoc*. 1999;94(446):496–509.
+8. Fine JP, Gray RJ. A Proportional Hazards Model for the Subdistribution of a Competing Risk. *J Am Stat Assoc*. 1999;94(446):496–509.

@@ -36,7 +36,7 @@ MIMIC-IV is a freely accessible critical-care database from Beth Israel Deacones
 
 IDEALIST is a University of Florida Health perioperative database that links operating-room case records, medication administration, laboratory values and clinical outcomes for surgical encounters between 2012 and 2024. AKI outcomes came from the validated outcome pipeline (`aki_surgery_7d_without_race_correction`) and were linked to each surgery by its case number.
 
-The eICU Collaborative Research Database (v2.0) contains 200,859 ICU stays from 208 US hospitals admitted in 2014 and 2015,[16] and we used it as an external, multicenter replication of the critical-care emulation. Fluid exposure came from the intake/output and infusion tables. Each free-text fluid label was classified by hand, and antibiotic piggybacks, drug carriers, potassium-added fluids and other mixed fluids were excluded. Because the first fluid in eICU depends mainly on the hospital, we added hospital indicators (for hospitals with at least 100 eligible stays) to the propensity and outcome models and computed confidence intervals from a 200-replicate bootstrap that resamples hospitals. All covariates were restricted to values measured at or before time zero. The Fine-Gray analysis used the timestamp of the first creatinine meeting KDIGO criteria.
+The eICU Collaborative Research Database (v2.0) contains 200,859 ICU stays from 208 US hospitals admitted in 2014 and 2015,[12] and we used it as an external, multicenter replication of the critical-care emulation. Fluid exposure came from the intake/output and infusion tables. Each free-text fluid label was classified by hand, and antibiotic piggybacks, drug carriers, potassium-added fluids and other mixed fluids were excluded. Because the first fluid in eICU depends mainly on the hospital, we added hospital indicators (for hospitals with at least 100 eligible stays) to the propensity and outcome models and computed confidence intervals from a 200-replicate bootstrap that resamples hospitals. All covariates were restricted to values measured at or before time zero. The Fine-Gray analysis used the timestamp of the first creatinine meeting KDIGO criteria.
 
 ## Target trial specification
 
@@ -79,7 +79,7 @@ The analyses are listed below. All were prespecified except SA11 and SA12, which
 | SA9 | Elective versus non-elective surgery (IDEALIST) |
 | SA11, SA12 | Excluding end-stage renal disease; first surgery per patient (IDEALIST) |
 | PS matching | 1:1 nearest-neighbor matching, caliper 0.2 SD of the logit PS (1,000 bootstrap replicates in IDEALIST) |
-| Fine-Gray | Subdistribution hazard for AKI with death as the competing event; AKI dates were not available, so AKI was placed at nominal times (day 2 or 4 in MIMIC-IV, day 3.5 in IDEALIST)[13] |
+| Fine-Gray | Subdistribution hazard for AKI with death as the competing event; AKI dates were not available, so AKI was placed at nominal times (day 2 or 4 in MIMIC-IV, day 3.5 in IDEALIST)[11] |
 | E-value | VanderWeele and Ding[8] |
 
 # RESULTS
@@ -256,9 +256,5 @@ In a multi-cohort target-trial emulation of more than 160,000 analyzed ICU stays
 8. VanderWeele TJ, Ding P. Sensitivity Analysis in Observational Research: Introducing the E-Value. *Ann Intern Med*. 2017;167(4):268–274.
 9. Semler MW, Self WH, Wanderer JP, et al. Balanced Crystalloids versus Saline in Critically Ill Adults. *N Engl J Med*. 2018;378(9):829–839.
 10. Khwaja A. KDIGO Clinical Practice Guidelines for Acute Kidney Injury. *Nephron Clin Pract*. 2012;120(4):c179–c184.
-11. Austin PC. An Introduction to Propensity Score Methods for Reducing the Effects of Confounding in Observational Studies. *Multivariate Behav Res*. 2011;46(3):399–424.
-12. Robins JM, Hernán MA, Brumback B. Marginal Structural Models and Causal Inference in Epidemiology. *Epidemiology*. 2000;11(5):550–560.
-13. Fine JP, Gray RJ. A Proportional Hazards Model for the Subdistribution of a Competing Risk. *J Am Stat Assoc*. 1999;94(446):496–509.
-14. Lühr R, Björk A, Bengtsson-Stigmar E, et al. Colloids versus crystalloids in the management of hypovolaemia. *Acta Anaesthesiol Scand*. 2000;44(6):723–728.
-15. Raghunathan K, Murray PT, Beattie WS, et al. Choice of fluid in acute illness: what should be given? An international consensus. *Br J Anaesth*. 2014;113(5):772–783.
-16. Pollard TJ, Johnson AEW, Raffa JD, Celi LA, Mark RG, Badawi O. The eICU Collaborative Research Database, a freely available multi-center database for critical care research. *Sci Data*. 2018;5:180178.
+11. Fine JP, Gray RJ. A Proportional Hazards Model for the Subdistribution of a Competing Risk. *J Am Stat Assoc*. 1999;94(446):496–509.
+12. Pollard TJ, Johnson AEW, Raffa JD, Celi LA, Mark RG, Badawi O. The eICU Collaborative Research Database, a freely available multi-center database for critical care research. *Sci Data*. 2018;5:180178.
